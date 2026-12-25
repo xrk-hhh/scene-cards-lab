@@ -1,6 +1,6 @@
 # 计科项目灵感库
 
-[第六轮选题](ROUND6.md) · [第五轮选题](README.md#round5) · [筛选标准与取舍](ROUND5.md#criteria) · [第四轮存档](ROUND4.md) · [第三轮剩余三项](ROUND3.md) · [前两轮七项对比](README.md#shortlist) · 2026-12-25 · 首轮 40 张选题卡存档
+[第七轮选题](ROUND7.md) · [第六轮选题](ROUND6.md) · [第五轮选题](README.md#round5) · [筛选标准与取舍](ROUND5.md#criteria) · [第四轮存档](ROUND4.md) · [第三轮剩余三项](ROUND3.md) · [前两轮七项对比](README.md#shortlist) · 2026-12-25 · 首轮 40 张选题卡存档
 
 **筛选记录**　A3、C4、D1、G4、H1、J1 已排除。下文保留原始编号和来源，方便回查。第二轮已排除 K2、K4、K5、K6、K8，剩余 K1、K3、K7 见[前两轮七项对比](README.md#shortlist)。第三轮已排除 L3、L4、L5、L6、L7、L9、L10，保留 L1、L2、L8。第四轮撤下效率工具。第五轮重新比较 13 个候选，N1、N2、N3 转入存档，主推 K7 的双视角设计和 P1、P2 两项新构想。
 
