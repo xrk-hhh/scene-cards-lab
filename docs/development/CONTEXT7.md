@@ -15,6 +15,7 @@ title: "Context7 与 Docs7 接入"
 | Docs7 | https://xrk-hhh-scene-cards-lab.docs7.io ，hosting=on，docs_path=docs |
 | 站点 ID | `7cd065d4-f3ae-419b-b3e7-98bd159a1a05` |
 | 首次部署 | `dda1a54f-954c-49fc-abe5-851da88aa57b`，succeeded，commit `9c6e789` |
+| 视觉版本部署 | `96d36583-aa06-4600-8670-869a858ff210`，succeeded，commit `614e925`；本轮已读取结果 |
 | Context7 索引 | `/xrk-hhh/scene-cards-lab`，complete，15 pages / 8 snippets / 23550 tokens（首次读取值） |
 | GitHub App | githubAccess.state=ok |
 | Setup ID | `d3a8b0df7e814501`，创建请求已传入 |
