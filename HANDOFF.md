@@ -22,7 +22,7 @@
 
 # 已运行验证与真实结果
 
-- npm run format:check 通过；npm test 13/13；npm run build 通过（Vite 6.4.6）；python scripts/check_links.py：279 链接/锚点、33文件通过；python -m compileall -q scripts 通过。37资源字节/哈希及5技能 SKILL 哈希全部一致。
+- npm run format:check 通过；npm test 14/14；npm run build 通过（Vite 6.4.6）；python scripts/check_links.py：279 链接/锚点、33文件通过；python -m compileall -q scripts 通过。37资源字节/哈希及5技能 SKILL 哈希全部一致。
 - 真实浏览器：实际鼠标拖动小屋 x=-2.5→0.8cm 且表单同步；W/E/R/Escape切换；移除4→3→撤销4。
 - B=[.215,0,0] 对齐连接，bridge=true、crossed=true，读取elapsed=.7500000391；遮挡模拟时ready=false、elapsed=.3083333494，间隔后相同；取消后恢复并crossed。真实Rapier，不是预定动画；不是实拍遮挡。
 - Avocado真载入：assets=1、instances=5，位置[.055,.0263681365,.028]，材质完整、与小屋分开；保存草稿刷新保持模型、桥、寄语。
@@ -37,10 +37,14 @@
 - 拍摄页7文件检查：4正常/1重复/1损坏/1HEIC，正确保留4与显示3原因；使用自制合成小屋JPEG，非实拍。下载2图ZIP 97,265bytes后ZipFile核对原图字节/SHA/中文/分组精确一致。agent-browser默认下载曾canceled，经官方CDP对本任务浏览器上下文指定目录后completed并读文件成功；明确下载链接支持重试。
 - 320/375/768/1440无横向溢出，Enter展开路线、Esc预览焦点还原、移除焦点可达；axe320为0/46/0，1440为0/46/1（violations/passes/incomplete）。工作室6.4.6回归bridge=true/crossed=true、elapsed=.7250000378。zip库按需gzip2.64kB，主块仍gzip约1010kB。新图片证据capture-contact-sheet-final.png、capture-mobile-final.png，合成例不是重建证明。
 
+- 追加合成相机验证：scripts/generate_ar_fixture.py生成AB/仅A/全遮/AB/仅C的42秒Y4M，自制原图、真实MindAR跟踪、非手机证据。发现原深度噪声使驻留清零；tracking.js新增planarTrackingPose：保留倾斜0.2rad/测量高差15mm门控后y=0。新tests/ar-tracking.test.js覆盖有界噪声稳定、超界拒绝及丢失，共14项。ar.js初始holder隐藏，失败停止controller；main只读诊断arTracking包含锚点、原始位姿、驻留。
+- 合成真实跟踪：AB稳定可连桥跨球；仅A/全遮分别ready=false与visible=true/false，elapsed均冻结1.62500008475；恢复AB稳定；仅C在sources隐藏，combined显示ready=true。43s/430样本文件artifacts/browser/ar-sequence-trace.json，截图ar-synthetic-planar.png、ar-synthetic-total-c.png。不是AR真机实拍。
+- 用户已接USB，官方Platform Tools37.0.3已下载artifacts/tools，vivoY35/V2230A的ADB状态device；不记录序列号入库。自动审批拒绝配置转发和启动Chrome（blocked by policy），已向用户解释，没有换工具绕过。用户手动在chrome://inspect转发后回复手机页面打开；正在等摄像头AR及卡图介质回答。
+
 # 未完成事项与下一步第一条指令
 
-1. 先核对 git status / log 和本轮拍摄页推送、Docs7最新部署。视觉版49b9848部署11808e1b-5c95-443e-978e-232c1c420c09已succeeded/health issues=[]。拍摄页本地提交ae65c08；push连续Connection reset/timeout/schannel失败，远端上次仍49b9848，须先核对后正常重试，不强推。拍摄页部署由工具实时读取，不把上次视觉部署当本次。资源提交0f807a4与视觉提交614e925已正常push main。视觉部署96d36583-aa06-4600-8670-869a858ff210已读取succeeded，不能误用旧fcfa261部署代表本轮。站点及Personal已存在，不重新问公开许可或重复建站。后续状态以 docs/development/CONTEXT7.md 和工具实时读取为准。
-2. 用户已回复选定Android手机+Chrome；RUN已按Chrome官方USB转发和AOSP adb reverse核对写入步骤。未发现adb、未连接实体手机。原产品下一关需要目标手机与真实照片：三件实物摄影测量GLB，A/B同屏、纸卡遮挡恢复、12cm尺度、位置噪声/恢复时间、帧率/温升及收件人试用。没有这些输入时继续可执行的设备准备，不能声称完整验收或把公开模型冒充实拍。
+1. 先核对 git status / log 和本轮拍摄页推送、Docs7最新部署。视觉版49b9848部署11808e1b-5c95-443e-978e-232c1c420c09已succeeded/health issues=[]。拍摄页ae65c08和Android准备5810e5b先遇连续网络错误，最新普通push已成功到5810e5b；本轮AR修正尚需提交和推送。拍摄页部署由工具实时读取，不把上次视觉部署当本次。资源提交0f807a4与视觉提交614e925已正常push main。视觉部署96d36583-aa06-4600-8670-869a858ff210已读取succeeded，不能误用旧fcfa261部署代表本轮。站点及Personal已存在，不重新问公开许可或重复建站。后续状态以 docs/development/CONTEXT7.md 和工具实时读取为准。
+2. 用户已回复选定Android手机+Chrome；RUN已按Chrome官方USB转发和AOSP adb reverse核对写入步骤。已USB识别vivoY35，用户手动转发后页面已打开；尚等相机识别回报。原产品下一关需要目标手机与真实照片：三件实物摄影测量GLB，A/B同屏、纸卡遮挡恢复、12cm尺度、位置噪声/恢复时间、帧率/温升及收件人试用。没有这些输入时继续可执行的设备准备，不能声称完整验收或把公开模型冒充实拍。
 3. 新能力先读REUSE，查GitHub/官方/论文及Context7；OneEuroFilter先做同轨迹对照，摄影测量复用COLMAP/Meshroom，避免自写重建。Context7库刷新受最少10天间隔限制，禁止重试或建重复库绕过。
 
 # 关键约束与已排雷结论

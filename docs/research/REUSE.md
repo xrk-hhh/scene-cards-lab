@@ -38,6 +38,10 @@ MindAR / Three.js / Rapier 的许可证为 MIT / MIT / Apache-2.0（以仓库附
 
 安装时 npm audit 指出现有 Vite 6.4.5 的 [GHSA-p4f5-76q4-ffq7](https://github.com/advisories/GHSA-p4f5-76q4-ffq7)，已核对官方修复版本6.4.6并做同系列补丁升级，默认仍绑定127.0.0.1。Context7请求6.4.6返回6.4.5配置文档，故补丁依据为官方公告和实际构建，并不假称索引已更新。
 
+## 合成相机集成验证
+
+先搜索Chromium官方issue与MindAR官方接口/固定vendor，复用`--use-fake-device-for-media-stream`、`--use-file-for-fake-video-capture`和项目原图构建Y4M测试，不修改第三方跟踪器。Pillow接口经Context7核对；只编写有限的测试帧编码，不引入录屏/视频服务。深度噪声问题与共面投影结果见VALIDATION；不据此更名OneEuro或声称真机性能收益。
+
 ## Android 真机准备
 
 用户选择Android + Chrome后，检索并阅读 [Chrome官方USB端口转发](https://developer.chrome.com/docs/devtools/remote-debugging/local-server)；复用DevTools内建功能，不自制代理或要求关闭安全限制。ADB reverse的方向和清理命令经Context7的AOSP adb手册核对。环境未发现adb，亦未发现已授权手机，因此RUN提供优先Chrome图形路径和可选官方Platform Tools命令，未声称已执行。缓存 `.firecrawl/android-*`。

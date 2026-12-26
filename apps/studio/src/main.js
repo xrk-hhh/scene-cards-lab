@@ -749,6 +749,7 @@ async function boot() {
       elapsed: physics.elapsed,
       crossed: physics.crossed,
       ar: !!ar,
+      arTracking: ar?.inspect() || null,
       selectedId: selected,
       editorMode: editor.mode,
       reducedMotion: presentation.reducedMotion,

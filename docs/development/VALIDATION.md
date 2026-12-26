@@ -18,7 +18,7 @@ title: "初版验证记录"
 
 `npm run format:check` 通过，自有 HTML/CSS/JS 与测试经 Prettier 3.10.3 格式化；第三方原分发和自制生成资产被格式化排除。Git 暂存副本的 MindAR 字节哈希与 manifest 全部一致。
 
-`npm test`：13 项测试通过，0 失败（原11项与下述拍摄素材2项）。
+`npm test`：14 项测试通过，0 失败（原11项、拍摄素材2项、共面AR噪声回归1项）。
 
 1. 同一相机变换下的相对位置不变，图像 Y 映射为地面负 Z。
 2. 图像法线转角映射为应用 yaw。
@@ -83,9 +83,19 @@ Rapier 仍有内部初始化废弃提示，MindAR 仍有旧 outputEncoding 提�
 
 Vite修补至6.4.6，fflate固定0.8.4；安装审计从已披露的1 critical变为0漏洞。本次生产构建通过，工作室原生连接/释放回归 bridge=true、crossed=true，elapsed=.7250000378；主块gzip约1,010.15kB的大块警告仍存在。采集模块JS gzip约4.8kB，ZIP库gzip约2.64kB且按需载入，没有把物理和跟踪包加到拍摄页。
 
+## 真实跟踪器的合成相机验证
+
+核对MindAR1.2.5源码与Context7接口后，使用Chromium官方测试参数，将本项目自制A/B/C卡图生成的Y4M视频作为虚拟相机输入；实际经过MindAR特征检测、跟踪与应用坐标/状态，不注入anchor或伪造ready。`scripts/generate_ar_fixture.py`从完整720×900卡图PNG渲染生成42秒循环：AB10s、仅A6s、全遮6s、AB10s、仅C10s。输出只在忽略的artifacts，不是手机摄像头或实拍。
+
+该实验发现静止图案的相对深度估计在约-11至+11mm范围波动，使原3D稳定驻留反复清零。当前已明确限定共面桌面，所以`planarTrackingPose`先保持原倾斜≤0.2rad、高差≤15mm、有限坐标检查，再将有效布局高度投影为0；超界仍拒绝。未扩大阈值，不把此处理推广为任意6DoF。新增回归模拟有界深度噪声，确认驻留可稳定、原测量不变、超高差/倾斜/NaN拒绝、丢失立即不ready。
+
+实测合成AB：anchors=[true,true,false]、ready=true、stableFor=.4496s，B约[.215828,0,.000715]m，能连接和真实物理跨桥。430个100ms采样中，仅A阶段40样本ready=false但参考仍显示，全遮阶段40样本ready=false且场景隐藏；两个阶段elapsed均固定1.62500008475s；AB恢复后再次稳定。来源卡模式遇仅C保持隐藏；切combined后仅C触发ready=true、visible=true，anchors=[false,false,true]。全部是软件集成证据，不是跟踪准确度或手机帧率测量。
+
+初始holder改为不可见，避免相机初始化到首帧更新间闪出无定位场景；失败时停止已创建的controller。只读sceneCards.inspect新增arTracking，返回锚点可见性、原始相对测量与稳定驻留，便于实测留证，未添加写入测试后门。
+
 ## Android 验收准备
 
-用户选定Android + Chrome。已阅读Chrome官方USB转发并通过Context7核对AOSP adb reverse语法，RUN列出5173/4173与调试端口的区别；未在环境发现adb，也未连接实体手机，所有命令与步骤都不是已执行的真机证据。目标机型/版本、3轮真实遮挡恢复、10分钟帧率温升和收件人测试仍待记录。
+用户选定Android + Chrome。已阅读Chrome官方USB转发并通过Context7核对AOSP adb reverse语法，RUN列出5173/4173与调试端口的区别；随后用户接入USB，已从Google官方源下载Platform Tools37.0.3到忽略的artifacts/tools并读取设备状态：vivo Y35 / V2230A，ADB状态device。自动审批拒绝工具配置转发/启动Chrome（blocked by policy），没有绕过；用户在Chrome手动转发后明确确认手机页面已打开。摄像头与识别结果仍待用户回报，不能将USB连通当AR通过。目标机型/版本、3轮真实遮挡恢复、10分钟帧率温升和收件人测试仍待记录。
 
 ## 尚未验收
 

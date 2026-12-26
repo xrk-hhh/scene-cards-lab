@@ -1,6 +1,6 @@
 import { Group, Matrix4 } from 'three';
 import { relativePose } from './model.js';
-import { PoseGuard } from './tracking.js';
+import { PoseGuard, planarTrackingPose } from './tracking.js';
 import { addLighting, setLightingMood } from './world.js';
 
 export async function startAR(container, world, mode) {
@@ -30,15 +30,18 @@ export async function startAR(container, world, mode) {
   engine.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   const anchors = [0, 1, 2].map((index) => engine.addAnchor(index));
   const holder = new Group();
+  holder.visible = false;
   holder.matrixAutoUpdate = false;
   holder.add(world.root);
   engine.scene.add(holder);
   const lighting = addLighting(engine.scene, world.mood);
   const guard = new PoseGuard();
+  let measured = null;
   let stopped = false;
   try {
     await engine.start();
   } catch (error) {
+    engine.controller?.stopProcessVideo();
     engine.video?.srcObject?.getTracks().forEach((track) => track.stop());
     container.replaceChildren();
     engine.renderer.dispose();
@@ -47,10 +50,20 @@ export async function startAR(container, world, mode) {
   }
   return {
     engine,
+    inspect() {
+      return {
+        anchors: anchors.map((anchor) => anchor.visible),
+        stableFor: guard.stableFor,
+        state: guard.state,
+        visible: holder.visible,
+        measured,
+      };
+    },
     setMood(mood) {
       setLightingMood(lighting, mood);
     },
     update(dt) {
+      measured = null;
       const combined = mode() === 'combined';
       const reference = anchors[combined ? 2 : 0];
       const visible = reference.visible;
@@ -63,17 +76,12 @@ export async function startAR(container, world, mode) {
       }
       let target = null;
       if (visible && anchors[1].visible && !combined) {
-        target = relativePose(
+        measured = relativePose(
           reference.group.matrix,
           anchors[1].group.matrix,
           0.12,
         );
-        if (
-          target.tilt > 0.2 ||
-          Math.abs(target.position[1]) > 0.015 ||
-          target.position.some((n) => !Number.isFinite(n) || Math.abs(n) > 2)
-        )
-          target = null;
+        target = planarTrackingPose(measured);
       }
       if (combined)
         return {

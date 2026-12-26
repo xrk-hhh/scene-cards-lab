@@ -55,7 +55,7 @@ npm run dev
 
 ### Android + Chrome 真机路径
 
-用户已选定 Android 手机与 Chrome 为验收平台。优先使用 USB 端口转发，保持电脑服务器监听本机，不需要把开发服务器暴露到局域网。当前环境未发现 adb，尚未连接或控制任何手机。
+用户已选定 Android 手机与 Chrome 为验收平台。优先使用 USB 端口转发，保持电脑服务器监听本机，不需要把开发服务器暴露到局域网。本轮后来已从Google官方源下载Platform Tools37.0.3到忽略的artifacts/tools，并确认用户接入的vivo Y35（V2230A）为已授权device。自动审批阻止工具配置转发及启动Chrome，用户手动设置后确认手机页面打开；仍未取得真机摄像头识别证据。
 
 1. 电脑运行 `npm run dev`，确认显示 `http://127.0.0.1:5173/`。如做发布性能验收，用 `npm run build` / `npm run preview` 的4173，不能混记开发/生产结果。
 2. 手机开启开发者选项与USB调试，数据线连接电脑；由本人确认手机上的授权提示。电脑Chrome打开 `chrome://inspect/#devices`，勾选 Discover USB devices，找到该手机。

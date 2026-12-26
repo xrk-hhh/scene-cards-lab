@@ -1,5 +1,25 @@
 // A transparent reference baseline: exponential smoothing, speed limits and reacquisition dwell.
 // This is not an implementation or experimental validation of the One Euro filter.
+export function planarTrackingPose(measured) {
+  if (
+    !measured ||
+    !Number.isFinite(measured.tilt) ||
+    measured.tilt > 0.2 ||
+    !Number.isFinite(measured.yaw) ||
+    measured.position?.length !== 3 ||
+    measured.position.some(
+      (value) => !Number.isFinite(value) || Math.abs(value) > 2,
+    ) ||
+    Math.abs(measured.position[1]) > 0.015
+  )
+    return null;
+  // The current experience requires both cards on the same table.
+  // Validate measured height first, then keep accepted layouts on that plane.
+  return {
+    position: [measured.position[0], 0, measured.position[2]],
+    yaw: measured.yaw,
+  };
+}
 export class PoseGuard {
   constructor({ settleSeconds = 0.35, speed = 0.12, smoothing = 0.075 } = {}) {
     this.settleSeconds = settleSeconds;
