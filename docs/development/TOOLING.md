@@ -18,6 +18,8 @@
 
 技能目录 API 查询曾返回 403，Git 安装回退遭遇 SSH 连接重置；按 installer 的 download 路径从官方仓库下载成功。没有索取 GitHub Token 或设置绕过访问控制的镜像。
 
+增加 Prettier 3.10.3 及 format / format:check，排除 vendor、生成资源、缓存和构建目录。用 .gitattributes 保持第三方原文和二进制字节不被换行转换破坏。
+
 Vite 从初始 6.4.1 更新至同系列 6.4.5，匹配已取得文档，重新完成测试与构建。Three / Rapier / MindAR 保留已验证固定版本，版本由 package-lock 和 vendor manifest 锁定。
 
 ## 新能力的开发顺序

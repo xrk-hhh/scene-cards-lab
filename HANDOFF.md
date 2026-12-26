@@ -1,40 +1,53 @@
 # 当前总目标与验收标准
 
-任务从持续选题发散转为统一产品可行性评估。用户提出：扫描实物生成实时可操作、可编辑模型；保存到卡片用于送礼；多个扫描物件可拼入场景、分别绑定多卡；卡片靠近时实时 AR 且模型彼此互动；完整大场景也能总存一张卡。用户明确认为上一轮多个方向可以结合，不能再将相关模块强行视为互斥题目。
+主任务保持“扫描自己的实物 → 编辑与组合场景 → 两卡同手机 AR 互动 → 总卡保存与赠送”。本轮用户明确授权资料调研、必要下载、计划和初版开发，之后授权自行创建 GitHub 仓库及按需安装、更新开发技能和 MCP。最新用户要求：新增能力先调研 GitHub 等公开实现并复用，遵守开发规范，避免重复造轮子。
 
-本轮授权为评估可行性及必要文档更新，未授权原型开发、部署、采购或外部发布。结论为“产品闭环有条件可行，技术贡献聚焦”，不承诺任意实物秒级重建、无限多卡、自动理解任意物件的语义与真实力学。沿用低参与门槛、实际动机、输入变化直观、独立技术问题和本科可验证性五问。
+当前已交付可运行技术初版。桌面编辑、真实物理、GLB 导入、总卡包导出和独立会话恢复已验证；手机 AR 与真实实物重建尚未验收。不得把模拟当真机结果。目标效果与阶段验收见 docs/product/PLAN.md。
+
+插入任务 Context7 已完成接入；Docs7 尚被订阅约束阻塞，用户选择待答复，详见下方下一步。
 
 # 已完成改动清单
 
-- 接手基线 `6d1fc73`。新增 FEASIBILITY.md，完整评估：产品闭环、功能条件、扫描资产链路、多卡公共坐标、卡片操控与物理冲突、真实互动边界、入口与内容保存、发布版本送礼、场景合并、首版范围及阶段验证。
-- 推荐完整但受控的首版：三件简单实物异步重建与人工整理、基础布局编辑、一部手机两卡同屏、少量动态物体与连接规则、组合成总卡、在另一查看设备恢复。自由网格雕刻、自动绑骨和多端同步后置；这是建议范围，用户尚未确认具体实现。
-- 核心研究建议为跟踪噪声/遮挡下的互动连续性与约束处理，场景组合恢复为完整系统正确性要求。明确卡片不是大模型物理存储，资产与配置另存；同一套场景结构支持单物件和大场景。
-- README.md 首屏更新为统一产品评估，新增 round11 记录入口。IDEAS.md 更新当前目标与导航。ROUND11.md 只加后续统一产品状态说明，原四条发散路线留档，不能当成互斥选择或全部必做。
-- ROUND3.md 至 ROUND10.md、首轮原卡与原始排除段、K7 坐标及 PNG 未改。缓存与审计位于 `.firecrawl/`，继续由 `.git/info/exclude` 本地排除。
-- 原有 `.gitignore`、AGENTS.md、HANDOFF.template.md 修改保留，本轮确认差异统计仍为 0 行内容变化，不纳入提交。最新本地提交号用 `git log -1 --oneline` 核实。
+- apps/studio/：完整 HTML/CSS/JS 工作室、三维预览、物件位置/朝向/缩放/内置颜色、归属卡、复制删除、扫描 GLB 导入；自制几何用于技术验证。
+- src/model.js：版本化场景、GLB 和包校验、参考系转换、连接约束、发布快照；src/storage.js：IndexedDB 草稿/快照分离。
+- src/physics.js：复用 Rapier compat，固定时间步、平台/桥/简单代理和动态小球；src/tracking.js：指数平滑、限速、丢失冻结和恢复驻留基线，不是 One Euro。
+- src/ar.js：复用 MindAR，A/B 相对坐标、12 cm 尺度、A 丢失隐藏暂停、共面限制、运行中显著移动转摆放；总卡 C 忽略 A/B 入口。真机尚未测。
+- public/targets：自制 A/B/C SVG、浏览器实际编译的 scene-cards.mind（1,293,708 字节）。cards.html 打印页与 compile.html 本地图案编译器可用。
+- vendor/mindar：固定 1.2.5 原分发、LICENSE 和 SHA-256 manifest；通过 Vite 与应用共享 Three 依赖，不修改第三方代码。public/vendor/three 为未使用的早期副本，删除被自动审批拒绝后保留并记录，不绕过限制。
+- docs/research/REUSE.md：GitHub、论文和官方文档依据及复用矩阵；docs/development：RUN、DATA、VALIDATION、THIRD-PARTY、TOOLING、CONTEXT7 等；根 README 更新为实际初版导航，历史 ROUND 文档保持。
+- scripts/：卡图和合成 GLB fixture 生成、vendor 下载、编译目标保存、文档链接检查、可选 Context7 MCP/REST 后备客户端。
+- tests/core.test.js：8 项有意义的核心不变量与真实物理对照；tests/fixtures/pipeline-cube.glb 为自制合成测试几何，不是扫描结果。
+- 固定依赖：Three 0.160.1、Rapier compat 0.19.3、Vite 6.4.5、Prettier 3.10.3；有 lock、格式化配置、忽略规则及二进制/原分发换行保护。
+- 用户授权后使用现有 GitHub CLI 登录创建私有 https://github.com/xrk-hhh/scene-cards-lab ，设 origin，提交并推送 main。初版提交 1fb678f；最终文档补充提交号以 git log -1 核对。
+- 官方 openai/skills 的 Playwright skill 已通过 installer download 模式安装；现有 Context7、Firecrawl、agent-browser、UI 技能按需使用。没有覆盖用户已有自定义技能。
 
 # 已运行验证与真实结果
 
-- 完整读取交接、AGENTS.md 及相关方向，核对 main 和基线。使用 firecrawl-search 技能搜索并直接读取四份官方资料：MindAR 多目标示例、COLMAP 教程、Rapier 刚体说明、Khronos glTF 2.0 规范。
-- MindAR 官方示例证明多目标基础能力，明确目标数增加影响性能；COLMAP 说明纹理、光照、重叠及计算负担；Rapier 明确运动学物体不受接触力改变轨迹、直接设位置相当传送；glTF 规范支持场景层级，但不强制运行行为，也不保留全部编辑信息。未据此宣称选型或依赖兼容性已验收。
-- 按用户附带 Context7 要求，执行 `npx ctx7@latest library 'MindAR' ...` 两次，均退出 1、报 `fetch failed`。环境是 danger-full-access，无额外受限沙箱可解除；未取得有效库 ID、未编造 docs 输出。FEASIBILITY.md 记录此限制与直接查官方来源的事实，没有提供 API 实现代码。未发生额度错误。
-- Python 内联检查 226 处内部 Markdown 引用与资源全部有效；较早轮次、原卡和用户已有修改保持断言通过。FEASIBILITY.md 四个外部链接普通 urllib GET 均 HTTP 200。
-- 没有安装运行重建、AR、物理或编辑组件，没有新代码原型；未实拍、未处理模型、未做多卡互动/保存恢复/送礼试用，未测设备性能，没有完整查新或许可验收。30 FPS 仅是拟定验收目标示例，不是实测结果。没有可靠工期或成功概率估计。
-- 本轮只保存文档本地版本，不 push、不部署、不读取密钥。
+- npm run format:check 通过；npm test 8/8；npm run build 在 Vite 6.4.5 下通过；python compileall 脚本检查通过；本地 Markdown 链接检查通过（检查器会报告实时数量）。
+- 物理测试对比同一初始条件：没有桥时小球不能落上 B，有桥时可以；720 个 1/120 秒步骤，实际运行 Rapier。
+- 浏览器实际操作：对齐/连接/释放；遮挡模拟使 ready=false 且物理时间保持不变；草稿刷新恢复；发布后修改再恢复独立快照；GLB 导入后 assets=1、instances=5；独立接收会话导入 JSON 恢复 combined、1 资产、5 实例、bridge=true。
+- 桌面 Chromium 1440x1000、375x812 布局检查，375 宽无横向溢出。axe 4.12.1 复查 0 violations、40 passes、1 类 incomplete（主要 canvas 背景无法自动判定），不宣称完整无障碍验收。
+- 生产 preview localhost:4173 初始化正常；实际加载 AR 分块后权限拒绝 NotAllowedError，界面显示提示、恢复按钮，桌面可继续。不是摄像头跟踪成功。未处理异常列表为空；有 Rapier init 和 MindAR 旧 outputEncoding 废弃提示。
+- npm 构建仍有大块警告，主块 gzip 约 1 MB；未隐藏警告。没有手机帧率、温升、跟踪误差或真实重建耗时数据。
+- Git 暂存 vendor 字节与 manifest SHA-256 一致；.firecrawl、dist、node_modules、artifacts 均未进入版本控制。缓存和截图留本地 artifacts/browser/，最终截图 studio-final.png。
+- 首次 installer list HTTP403；Git 路径 SSH reset；download 模式成功。Node ctx7 曾 fetch failed，Python 经系统代理成功；现在两个 Context7 MCP 已直接可调用。
+- Admin list_teamspaces 核实 Personal，ID 4605a89d-918d-4678-b375-ea2ea27aeda1，owner、free、docs7ProEnabled=false。
+- Docs7 create_site 使用 private repo/main/docs、context7_index=true、setup_id=d3a8b0df7e814501，返回 HTTP403 docs7_pro_required：私有仓库必须公共 Docs7 托管并单独购买 Docs7 Pro。随后的 list_sites 确认 total=0。未创建站点、未获得 deploymentId、未购买或公开仓库。
+- 删除未使用 public/vendor/three 副本的清理命令被自动审批拒绝（blocked by policy）；保留目录，没有绕过。
 
 # 未完成事项与下一步第一条指令
 
-1. 读 AGENTS.md、HANDOFF.md、README.md、FEASIBILITY.md，核对 git status 和最新 log，结合用户后续问题继续。用户已给完整产品意图，不要重启无关选题发散，也不要再要求用户在 V1-V4 中只能选一个产品。
-2. 若用户要求细化，先明确“生成后实时”与重建等待、两卡同一手机与多手机共享、基础编辑与任意拓扑编辑、虚拟物理与真实材料还原；不要以不支持强版本为由否定受控完整闭环。
-3. 只有进一步授权才做原型。首个技术试验应使用已知模型验证两卡定位、遮挡和互动连续，再验证总卡保存恢复，最后接真实扫描。扫描绕过仅用于先期试验，最终完整验收仍需真实扫描样本。
+1. 先核对用户对待定问题的回复：Docs7 的选择已通过异步问题提出——保持私有暂缓、允许公开仓库继续、或用户本人开通 Docs7 Pro。必须获得具体答复，不能把默认选项当授权。若公开，应说明会公开当前代码/研究文档及历史；只有获准后才能改 visibility。若私有托管，平台的 publication consent 仍需本人完成。Setup ID 始终 d3a8b0df7e814501。当前不反复重试创建。
+2. 原型下一阶段优先目标手机实测 A/B 同屏、真实遮挡/恢复、卡图 12 cm 尺度、位置噪声和延迟；准备三件真实实物的摄影测量 GLB，记录整理和失败情况。复用 COLMAP/Meshroom，不重写重建；下一种跟踪滤波先复用 OneEuroFilter 做轨迹对照。
+3. 公开资料优先：先更新 REUSE 的候选和依据，查库 API 用 Context7 MCP resolve-library-id → query-docs，固定当前版本再做小试验；保留未完成真机验证的说明。
 
 # 关键约束与已排雷结论
 
-- 只处理当前项目、公开资料与自制样例，不访问其他项目、私人文件或宿主机凭据。只做本地提交，不代推、不改写历史、不建远程仓库。保留用户已有修改。
-- 产品链路可统一：资产—场景实例/层级—连接/行为—场景版本—卡片绑定。单模型也是场景，卡片通常仅存入口标识。送礼建议固定发布版本、接收者另存副本、内容包可导出；未部署不能把局域网演示说成可远程送礼。
-- 多卡靠近先统一尺度、公共参考系和连接点，不用屏幕像素或卡边距离替代模型接触。离镜的纯图像卡无法持续知道位置，应冻结/重识别。总卡减少跟踪目标数，但不消除渲染和物理开销。
-- 绝对跟随卡片与绝对不穿透可能冲突。区分运动学底座、自由动态物体、用户操控态；处理滤波延迟、跟踪跳变导致的虚假冲量、失踪冻结和渐进恢复。物理引擎不能自动消除用户强推的矛盾。
-- 可交付“真实互动”是空间条件确实驱动碰撞与状态变化，不是固定播放；没有力反馈、材料测量和额外环境感知时，不保证实物力学、手部/现实障碍物遮挡和碰撞。质量、摩擦、连接方式与语义首版显式配置。
-- 场景拼接首版为层级组合与连接，不强制把网格焊成一个实体。合并保存相对变换、实例身份、碰撞代理和行为；定义总卡与来源卡并存时的复制/抑制规则，避免双显示和双碰撞。资产复用不等于实例同一。
-- 手机采集、电脑或服务端异步重建、手机实时互动是可行分工假设；未核实用户硬件，未承诺秒级或照片级。网格与碰撞代理更直接；高斯/点表示可配代理，但好看不等于可编辑实体。
-- 原已撤下 A3、C4、D1、G4、H1、J1、K2、K4、K5、K6、K8、L3、L4、L5、L6、L7、L9、L10、S1、S3、T1、T3、U2 不换名重提；R1 编织因上手门槛退出主推，M1-M6 效率工具不重提。U1/U3 母方向已认可，T2/S2 保留、T4 次级，现以统一产品评估为主。
+- 用户后续授权已覆盖旧交接的“不创建远程仓库/不 push”限制；本轮已创建并推送私有仓库。不要将历史限制误当当前用户偏好，也不要未经明确同意公开仓库或购买订阅。
+- 最新 Context7 规则是 MCP，不再强制 ctx7 CLI。两个 MCP 均已加载，普通文档与 Personal 管理调用已成功；不需再次索要登录或 API Key。
+- Docs7 Pro 与 Context7 Pro 是独立订阅；当前平台错误不是 OAuth 或代码构建失败，不能用换参数或另外建重复站点绕过。
+- 摄影测量异步外部生成 → GLB 导入 → 编辑/互动是初版输入边界。没有真实照片与指定手机，不能声称完整扫描/送礼终验。
+- 12 cm 指完整图案宽；A 是参考，离镜暂停。只支持近似共面场景。卡片和物理的冲突由摆放/运行分开处理，运行中显著移动会暂停，不是任意移动下持续稳定的最终算法。
+- imported GLB 保留原材质，颜色控件禁用；代理碰撞不是扫描表面。包保存静态布局与规则，不保存连续运行帧或保证跨平台物理重放。
+- 保留 AGENTS.md、HANDOFF.template.md 用户原有零行内容差异，不纳入提交。不要上传 .firecrawl 原始响应、截图、浏览器本地内容包、node_modules 或构建目录。
+- localhost:5173 dev 和 localhost:4173 preview 本轮已启动；如进程已退出，用 RUN 指令重启。截图是桌面模拟，不是 AR 实拍。

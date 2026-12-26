@@ -4,6 +4,8 @@
 
 ## 自动检查
 
+`npm run format:check` 通过，自有 HTML/CSS/JS 与测试经 Prettier 3.10.3 格式化；第三方原分发和自制生成资产被格式化排除。Git 暂存副本的 MindAR 字节哈希与 manifest 全部一致。
+
 `npm test`：8 项测试通过，0 失败。
 
 1. 同一相机变换下的相对位置不变，图像 Y 映射为地面负 Z。

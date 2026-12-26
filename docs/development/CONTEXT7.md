@@ -1,6 +1,6 @@
 # Context7 / Docs7 接入状态
 
-当前：Context7 与 Context7 Admin MCP 均已加载，可直接调用；Personal owner teamspace 已核实。GitHub 私有仓库 https://github.com/xrk-hhh/scene-cards-lab 已创建，Docs7 创建步骤待执行。下方早期连通记录保留作为故障排查依据。
+当前：Context7 与 Context7 Admin MCP 均已加载，可直接调用；Personal owner teamspace 已核实。GitHub 私有仓库 https://github.com/xrk-hhh/scene-cards-lab 已创建并推送；Docs7 创建被独立订阅要求阻塞。下方早期连通记录保留作为故障排查依据。
 
 ## 已完成
 
@@ -43,4 +43,16 @@ python scripts/context7.py query-docs --library-id /mrdoob/three.js --version r1
 - 当前没有 docs.json / mint.json；先按 agent-only 文档接入评估，不为未确认的公共托管发布创建配置。
 - 若平台要求 GitHub App 仓库授权、私有索引订阅或公开托管确认，记录原始阻塞并给出 Add 页入口，不索取 Token 或尝试绕过。
 
-普通 Context7 文档查询 MCP 已实测：Three.js 矩阵 / GLB / 渲染、MindAR 跟踪与编译、Rapier 物理接口、Vite 多入口与 alias、GitHub CLI 创建仓库。Admin MCP 已实际调用 list_teamspaces；Docs7 后续结果待补。
+普通 Context7 文档查询 MCP 已实测：Three.js 矩阵 / GLB / 渲染、MindAR 跟踪与编译、Rapier 物理接口、Vite 多入口与 alias、GitHub CLI 创建仓库。Admin MCP 已实际调用 list_teamspaces、docs7_create_site 与 docs7_list_sites。
+
+## Docs7 实际结果与待用户决定
+
+已使用 repo_url / docs_path=docs / branch=main / context7_index=true / setup_id=d3a8b0df7e814501 向 Personal 创建请求。返回 HTTP 403 `docs7_pro_required`：私有仓库必须使用公共 Docs7 托管，并需要单独的 Docs7 Pro 订阅；Context7 Pro 不包含该订阅。没有创建站点，随后 docs7_list_sites 搜索本仓库确认 total=0。
+
+未更改仓库为 public、未购买计划、未重试绕过要求。已向用户提出选择：保持私有暂缓、允许公开项目再接入，或由用户本人开通 Docs7 Pro 后继续。该选择尚待明确答复，不能把默认选项当同意。若选择私有托管，公开文档与 PR 预览的发布同意仍需按平台流程由本人完成。
+
+订阅入口：https://context7.com/docs7 。平台问题可联系 context7@upstash.com。
+
+恢复入口：https://context7.com/docs7/add?teamspaceId=4605a89d-918d-4678-b375-ea2ea27aeda1&docs7Repo=xrk-hhh%2Fscene-cards-lab
+
+只有解除相应约束后才继续创建并跟踪 build；当前没有 deploymentId，也没有可用的 docs7.io 站点地址。
