@@ -1,3 +1,7 @@
+---
+title: "Context7 与 Docs7 接入"
+---
+
 # Context7 与 Docs7 接入
 
 ## 当前状态
@@ -34,3 +38,9 @@
 首次无 User-Agent 的 HTTP 检查曾返回 403；带标准浏览器 User-Agent 的检查和真实 Chromium 都返回正常页面，没有绕过账户权限或关闭 TLS 校验。
 
 原始响应与 HTTP 检查 JSON 在本地 `.firecrawl/`、`artifacts/browser/`，不提交；本文件仅保留最终状态和有用的故障结论。技能和开发规范见 [TOOLING.md](TOOLING.md)。
+
+## 文档分类后的同步
+
+分类提交 `87f8b63` 的部署 `5ef95aab-350a-4cbd-8240-836270e15439` 已 succeeded。随后根据 Docs7 health 检查补齐了 Markdown 标题 frontmatter，历史档案加 noindex，并修正站点中不能解析的仓库外链接和目录链接。
+
+Context7 索引刷新请求返回 HTTP400 invalid_request：上次更新后最少间隔 10 天。本轮未反复重试或建立重复库；`context7.json` 排除 archive 的配置已提交，须等待平台允许的下次刷新才能确认新配置进入索引。首次索引 complete 只证明初始版本已收录，不代表分类后的版本已重新解析。

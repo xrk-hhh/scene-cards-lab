@@ -4,7 +4,7 @@
 
 当前已交付可运行技术初版。桌面编辑、真实物理、GLB 导入、总卡包导出和独立会话恢复已验证；手机 AR 与真实实物重建尚未验收。不得把模拟当真机结果。目标效果与阶段验收见 docs/product/PLAN.md。
 
-Context7 和 Docs7 均已接通。用户明确同意公开仓库后已改为 public，Docs7 首次部署 succeeded，Context7 索引 complete。最新追加任务为整合分类 Markdown：已将产品、研究、开发、历史分层，统一入口 docs/README.md，并迁移链接。
+Context7 和 Docs7 均已接通。用户明确同意公开仓库后已改为 public，Docs7 首次部署 succeeded，Context7 初始索引 complete；分类后的刷新受平台最少 10 天限制，已记录，不反复请求。最新追加任务为整合分类 Markdown：已将产品、研究、开发、历史分层，统一入口 docs/README.md，并迁移链接。
 
 # 已完成改动清单
 
@@ -40,7 +40,7 @@ Context7 和 Docs7 均已接通。用户明确同意公开仓库后已改为 pub
 
 # 未完成事项与下一步第一条指令
 
-1. 先读 docs/README.md、docs/product/PLAN.md、docs/development/VALIDATION.md。文档整理已完成本地迁移；若接续点在同步前，核对 git status 并完成分类提交，随后读取本次 push 对应的 Docs7 最新 deployment，等到 succeeded（失败则读 health/logs），不要停留在旧构建成功。站点已存在，不再问公开许可或重新建站。
+1. 先读 docs/README.md、docs/product/PLAN.md、docs/development/VALIDATION.md。文档分类已提交 87f8b63 并对应部署 succeeded，最后还补齐站点 frontmatter/链接。先核对 git log 和 Docs7 最新部署，必要时读 health/logs，不停留在旧构建成功。站点已存在，不再问公开许可或重新建站。Context7 refresh_library 曾返回 HTTP400（最少10天间隔）；等待允许后再刷新确认 archive 排除生效，不新建重复库绕过。
 2. 原型下一阶段优先目标手机实测 A/B 同屏、真实遮挡/恢复、卡图 12 cm 尺度、位置噪声和延迟；准备三件真实实物的摄影测量 GLB，记录整理和失败情况。复用 COLMAP/Meshroom，不重写重建；下一种跟踪滤波先复用 OneEuroFilter 做轨迹对照。
 3. 公开资料优先：先更新 REUSE 的候选和依据，查库 API 用 Context7 MCP resolve-library-id → query-docs，固定当前版本再做小试验；保留未完成真机验证的说明。
 

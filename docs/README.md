@@ -1,3 +1,7 @@
+---
+title: "文档总索引"
+---
+
 # 文档总索引
 
 文档按产品、研究、开发和历史归档分类。每类事实只保留一个主要维护位置；其他入口做摘要与链接，避免多份“当前进度”互相冲突。
@@ -18,12 +22,12 @@
 
 ## 入口与归档
 
-- [项目首页](../README.md)：运行入口和当前功能摘要。
-- [当前交接](../HANDOFF.md)：最新执行状态与下一步；后续会话以这一份为准。
+- [项目首页](https://github.com/xrk-hhh/scene-cards-lab/blob/main/README.md)：运行入口和当前功能摘要。
+- [当前交接](https://github.com/xrk-hhh/scene-cards-lab/blob/main/HANDOFF.md)：最新执行状态与下一步；后续会话以这一份为准。
 - [历史选题总览](archive/ideation/INDEX.md)：早期候选、筛选及反馈。
 - [首轮灵感库](archive/ideation/IDEAS.md) 与 [各轮记录](archive/ideation/rounds/)：保留原编号和原始依据，不再作为现行开发计划。
-- [历史交接](archive/handoffs/)：过去阶段快照，禁止当作当前授权或状态使用。
-- [归档几何素材](archive/ideation/assets/)：仅供旧 K7 方案回查。
+- [开发前交接](archive/handoffs/before-prototype.md) 与 [旧状态快照](archive/handoffs/prototype-status.md)：过去阶段记录，禁止当作当前授权或状态使用。
+- [归档几何素材](https://github.com/xrk-hhh/scene-cards-lab/tree/main/docs/archive/ideation/assets)：仅供旧 K7 方案回查。
 
 ## 在线文档
 
