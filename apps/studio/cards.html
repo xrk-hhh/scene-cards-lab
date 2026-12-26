@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>拾景 · 打印场景卡</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body {
+        font:
+          14px/1.8 'Segoe UI',
+          'Microsoft YaHei',
+          sans-serif;
+        color: #304d3d;
+        background: #f4f4ed;
+        margin: 30px;
+      }
+      main {
+        max-width: 1000px;
+        margin: auto;
+      }
+      h1 {
+        font-weight: 500;
+      }
+      a {
+        color: #365f45;
+      }
+      button {
+        padding: 12px 20px;
+        background: #244e3d;
+        color: #fff;
+        border: 0;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      .cards {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+      }
+      .card {
+        margin: 0;
+        break-inside: avoid;
+      }
+      .card img {
+        display: block;
+        width: 120mm;
+        height: 150mm;
+        max-width: 100%;
+        border: 0;
+      }
+      .card figcaption {
+        padding: 10px 0;
+        font-size: 12px;
+      }
+      .note {
+        max-width: 750px;
+      }
+      .ruler {
+        width: 100mm;
+        border-top: 1px solid;
+        margin: 22px 0;
+        font-size: 11px;
+      }
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+      @media print {
+        body {
+          background: white;
+          margin: 0;
+        }
+        .note,
+        h1,
+        button,
+        nav,
+        .ruler {
+          display: none;
+        }
+        .cards {
+          display: block;
+          margin: 0;
+        }
+        .card {
+          page-break-after: always;
+          margin: 0;
+        }
+        .card:last-child {
+          page-break-after: auto;
+        }
+        .card img {
+          width: 120mm;
+          height: 150mm;
+          max-width: none;
+        }
+        .card figcaption {
+          color: black;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="/">← 返回工作室</a></nav>
+      <h1>把风景，印成一张卡。</h1>
+      <div class="note">
+        <p>
+          A 为参考卡，B 为移动卡，C 为组合后的总卡。打印时选择“实际大小 /
+          100%”，关闭页眉页脚；完整图案宽度应为
+          <strong>12 cm</strong>。请勿裁掉图案边缘，也不要改变长宽比。
+        </p>
+        <p>
+          先在编辑器导出总卡内容包，再在接收设备导入。图案只是定位入口，不包含模型；当前版本没有二维码云绑定服务。摄像头
+          AR 需要 localhost 或可信 HTTPS，手机局域网 HTTP 无法作为验收路径。
+        </p>
+        <button onclick="window.print()">打印三张卡片</button>
+        <p><a href="/compile.html">打开本地图案编译工具</a></p>
+      </div>
+      <div class="ruler">打印校验线：10 cm</div>
+      <div class="cards">
+        <figure class="card">
+          <img src="/targets/card-a.svg" alt="参考卡 A" />
+          <figcaption>A · 参考卡 · 图案宽 12 cm</figcaption>
+        </figure>
+        <figure class="card">
+          <img src="/targets/card-b.svg" alt="移动卡 B" />
+          <figcaption>B · 移动卡 · 与 A 同屏，保持平放</figcaption>
+        </figure>
+        <figure class="card">
+          <img src="/targets/card-c.svg" alt="总卡 C" />
+          <figcaption>C · 总卡 · 导入对应内容包后使用</figcaption>
+        </figure>
+      </div>
+    </main>
+  </body>
+</html>

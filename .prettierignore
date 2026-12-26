@@ -1,0 +1,6 @@
+apps/studio/vendor/
+apps/studio/public/
+dist/
+artifacts/
+.firecrawl/
+node_modules/

@@ -1,0 +1,22 @@
+{
+  "name": "scene-cards-prototype",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test tests/*.test.js",
+    "format": "prettier --write apps/studio/src apps/studio/*.html tests/*.test.js vite.config.js package.json",
+    "format:check": "prettier --check apps/studio/src apps/studio/*.html tests/*.test.js vite.config.js package.json"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.19.3",
+    "three": "0.160.1"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3",
+    "vite": "6.4.5"
+  }
+}

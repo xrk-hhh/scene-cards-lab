@@ -1,14 +1,44 @@
-# 计科项目 · 实物数字场景卡的可行性评估
+# 拾景 · Scene Cards Lab
 
-用户提出将物件扫描、实时 AR 操作编辑、卡片送礼、多卡靠近互动、多物件组合以及总场景保存整合成一个产品。当前从继续发散转为评估这一完整链路，尚未开始开发。
+扫描物件、编辑组合、双卡 AR 互动和可带走的总场景卡。当前已完成一个可运行的浏览器技术初版：桌面编辑、共享物理模拟、自制卡片、GLB 导入、总卡快照与内容包恢复。真实实物重建、手机 AR 定位和远程送礼仍待验收。
 
-**判断：有条件可行，产品闭环可以整合，技术贡献需要聚焦。** 普通印刷卡绑定可加载的场景版本；模型、碰撞代理、布局、连接和行为配置另存。扫描生成可以异步完成，资产就绪后的查看和互动实时运行。
+## 立即运行
 
-建议首版完整实现“三件受控实物扫描—基础编辑—两卡同屏互动—组合总场景—绑定新卡重新打开”，先支持一部手机，限制物件类型和互动规则。自由雕刻、自动绑骨和多手机共享同一状态后续再评估。
+```powershell
+npm ci
+npm run dev
+```
 
-主要难点是跟踪抖动、遮挡及重定位与物理接触之间的冲突，以及跨卡组合后保存与恢复的正确性。卡片靠近不等于模型已接触；扫描外观不等于自动测到真实材料和物理属性。总卡只需跟踪一个目标，但大场景的渲染和物理负担仍需测量。
+打开终端中的 localhost 地址。点击“将连接点对齐”→“连接两座小岛”→“释放小球”，再试着解除连接或模拟遮挡。编辑完成后“合成总卡并导出”，在另一浏览器导入 JSON 即可恢复场景及内嵌 GLB。
 
-[完整可行性评估、首版范围与验证顺序](FEASIBILITY.md)　·　[五个筛选问题](ROUND5.md#criteria)　·　[上一轮发散](#round11)　·　[认可的双卡 AR 与扫描](#round10)
+```powershell
+npm test
+npm run build
+npm run preview
+```
+
+8 项核心测试已通过；生产构建与桌面浏览器导入恢复已验证。AR 入口和本地编译目标已接通，真机效果与 30 FPS 目标尚未测量。摄像头要求 localhost 或可信 HTTPS。
+
+## 项目导航
+
+| 内容 | 路径 |
+| --- | --- |
+| 可运行应用 | [apps/studio](apps/studio/) |
+| 运行、打印和 AR 指南 | [RUN.md](docs/development/RUN.md) |
+| 目标效果与阶段计划 | [PLAN.md](docs/product/PLAN.md) |
+| GitHub / 论文 / 官方资料及复用决策 | [REUSE.md](docs/research/REUSE.md) |
+| 实际测试与未验收项 | [VALIDATION.md](docs/development/VALIDATION.md) |
+| 场景包协议 | [DATA.md](docs/development/DATA.md) |
+| 第三方与素材来源 | [THIRD-PARTY.md](docs/development/THIRD-PARTY.md) |
+| 开发工具、技能与 MCP | [TOOLING.md](docs/development/TOOLING.md) |
+| 上一阶段可行性评估 | [FEASIBILITY.md](FEASIBILITY.md) |
+| 下一会话交接 | [HANDOFF.md](HANDOFF.md) |
+
+初版复用 MindAR、Three.js、Rapier、Vite，自行实现跨卡坐标、跟踪状态、连接约束与场景协议。扫描模型通过外部摄影测量生成后导入，不把合成样例当实物扫描。一次使用 A/B 或总卡 C，未实现任意数量卡片、多手机共享或通用语义交互。
+
+GitHub：[xrk-hhh/scene-cards-lab](https://github.com/xrk-hhh/scene-cards-lab)（私有开发仓库）。原始检索缓存、构建目录、截图与本地内容包均忽略；下方历史选题保留供回查，不是当前功能清单。
+
+---
 
 <a name="round11"></a>
 

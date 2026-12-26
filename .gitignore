@@ -9,3 +9,9 @@ node_modules/
 __pycache__/
 .venv/
 .DS_Store
+
+.firecrawl/
+dist/
+artifacts/
+output/
+*.log

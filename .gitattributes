@@ -1,0 +1,4 @@
+apps/studio/vendor/** -text
+apps/studio/public/vendor/** -text
+*.mind binary
+*.glb binary

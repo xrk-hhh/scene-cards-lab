@@ -1,3 +1,5 @@
+> 阶段说明：本文保留开发前的可行性判断。当前已进入初版开发，最新可运行范围与实测结果见 [运行指南](docs/development/RUN.md) 和 [验证记录](docs/development/VALIDATION.md)；文末“尚未开发”等为当时状态。
+
 # 可行性评估 · 可组合、可交互、可赠送的实物数字场景卡
 
 [回到总表](README.md)　·　[产品闭环](#product)　·　[功能可行性](#features)　·　[核心技术](#core)　·　[保存与送礼](#save)　·　[本科范围](#scope)　·　[验证次序](#validation)　·　[资料与结论边界](#sources)

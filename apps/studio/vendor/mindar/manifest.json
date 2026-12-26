@@ -1,0 +1,32 @@
+{
+  "package": "mind-ar",
+  "version": "1.2.5",
+  "source": "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/",
+  "files": [
+    {
+      "file": "LICENSE",
+      "bytes": 1063,
+      "sha256": "4f3aa5215ac0346a823170c9f9677da25c3e8bdb8243693118a3711e157d7fff"
+    },
+    {
+      "file": "controller-mGt1s8dJ.js",
+      "bytes": 2199370,
+      "sha256": "98a90806c01077a46fc5a3daddc6441ac9d61c5b85b3cc09d3f0b2087d228713"
+    },
+    {
+      "file": "mindar-image-three.prod.js",
+      "bytes": 385065,
+      "sha256": "29c8bd077a2b3777ee48a07575004acd947f18f03bf054ce28a21d454ea26f4f"
+    },
+    {
+      "file": "mindar-image.prod.js",
+      "bytes": 266,
+      "sha256": "a21eef9a98ed73aee589a219b35e580c50b501c6f50f88d6eed16dcef9b8dec2"
+    },
+    {
+      "file": "ui-fBadYuor.js",
+      "bytes": 4552,
+      "sha256": "aed9538fec28fecfb0a564da48fbf053ac2549d3314746e67182d381b3a24c31"
+    }
+  ]
+}

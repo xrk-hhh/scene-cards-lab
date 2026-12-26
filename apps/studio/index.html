@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#173f38" />
+    <title>拾景 · Scene Cards Studio</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="拾景首页"
+        ><span class="brand-mark">拾</span
+        ><span>拾景<small>SCENE CARDS</small></span></a
+      >
+      <div class="breadcrumb">
+        我的工作室 <span>/</span> <span id="title-label">把一座小岛送给你</span
+        ><span class="version">初版 0.1</span>
+      </div>
+      <div class="top-actions">
+        <span id="save-status" class="muted">本地草稿</span
+        ><button id="save">保存草稿</button
+        ><button class="primary" id="publish">
+          合成总卡并导出 <span>↗</span>
+        </button>
+      </div>
+    </header>
+    <main class="workspace">
+      <aside class="library panel" aria-label="卡片和物件库">
+        <div class="eyebrow">YOUR SMALL WORLDS</div>
+        <h1>让心意，有个形状。</h1>
+        <p class="muted intro">把身边的小物，拼成一份可以带走的风景。</p>
+        <div class="section-heading">
+          <h2>场景卡片</h2>
+          <span>02</span>
+        </div>
+        <button class="scene-card active" id="choose-a">
+          <img src="/targets/card-a.svg" alt="卡 A 的小屋图案" /><span
+            ><small>CARD A · 参考卡</small><strong>山间的一天</strong
+            ><em>小屋 / 松树 / 斜坡</em></span
+          ><i class="dot"></i>
+        </button>
+        <button class="scene-card" id="choose-b">
+          <img src="/targets/card-b.svg" alt="卡 B 的帆船图案" /><span
+            ><small>CARD B · 移动卡</small><strong>等风的岛屿</strong
+            ><em>小船 / 松树 / 平台</em></span
+          ><i class="dot"></i>
+        </button>
+        <div class="section-heading">
+          <h2>物件库</h2>
+          <span id="item-count">04</span>
+        </div>
+        <div class="object-grid">
+          <button data-add="house">
+            <span class="object-symbol house-symbol"
+              ><svg
+                viewBox="0 0 32 32"
+                width="35"
+                height="35"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 14L16 5l11 9v14H5Z" />
+                <path d="M13 28v-9h7v9" /></svg></span
+            >小屋</button
+          ><button data-add="tree">
+            <span class="object-symbol tree-symbol"
+              ><svg
+                viewBox="0 0 32 32"
+                width="35"
+                height="35"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M16 3L7 15h5L5 24h22l-7-9h5Z" />
+                <path d="M16 24v6" /></svg></span
+            >松树</button
+          ><button data-add="boat">
+            <span class="object-symbol boat-symbol"
+              ><svg
+                viewBox="0 0 32 32"
+                width="35"
+                height="35"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M16 3v21H5L16 7l11 17H16M3 26h26l-5 4H8Z"
+                /></svg></span
+            >小船</button
+          ><button id="import-glb">
+            <span class="object-symbol import-symbol"
+              ><svg
+                viewBox="0 0 32 32"
+                width="35"
+                height="35"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M16 5v22M5 16h22" /></svg></span
+            >导入 GLB
+          </button>
+        </div>
+        <input hidden type="file" id="glb-file" accept=".glb" /><input
+          hidden
+          type="file"
+          id="package-file"
+          accept=".json"
+        />
+        <div class="scan-note">
+          <span class="eyebrow">FROM THE REAL WORLD</span>
+          <h3>把你的小物带进来</h3>
+          <p>
+            用摄影测量工具重建实物，导出自包含 GLB，再在这里布置。单文件上限 8
+            MiB。
+          </p>
+          <button id="scan-help" class="text-button">查看拍摄建议 ↗</button>
+        </div>
+        <footer>
+          <a href="/cards.html" target="_blank" rel="noopener"
+            >打印 A / B / C 卡 ↗</a
+          ><a href="/compile.html" target="_blank" rel="noopener"
+            >图案编译工具 ↗</a
+          ><button id="import-package" class="text-button">
+            打开收到的内容包
+          </button>
+        </footer>
+      </aside>
+      <section class="stage-section" aria-label="场景预览">
+        <nav class="stage-toolbar">
+          <div class="segmented">
+            <button class="selected" id="desktop">桌面编辑</button
+            ><button id="ar">摄像头 AR</button>
+          </div>
+          <div class="view-actions">
+            <button id="reset-view" title="恢复观察视角">重置视角</button
+            ><button id="source-mode">来源卡 A + B</button>
+          </div>
+        </nav>
+        <div id="viewport">
+          <div class="viewport-label">
+            <span class="live-dot"></span
+            ><span id="view-label">桌面模拟 · 米制空间</span>
+          </div>
+          <div class="world-heading">
+            <span>MAKE A LITTLE CONNECTION</span>
+            <h2>两个世界，靠近一点。</h2>
+            <p>移动卡 B，让相遇发生。</p>
+          </div>
+          <div class="canvas-help">拖动旋转视角 · 滚轮缩放</div>
+          <div class="coordinate-label">Y ↑ <span>X →</span></div>
+          <div id="ar-container" hidden></div>
+        </div>
+        <div class="interaction-strip">
+          <div>
+            <span class="status-orb" id="connection-orb"></span
+            ><strong id="connection-status">等待两张卡靠近</strong
+            ><small id="gap-label">连接点间距 —</small>
+          </div>
+          <button id="connect">连接两座小岛</button
+          ><button class="primary" id="play">释放小球</button
+          ><button id="reset-ball" title="重置物理世界">重置</button>
+        </div>
+        <div class="stage-bottom">
+          <span id="physics-status">摆放模式 · 调整布局后再释放小球</span
+          ><span id="performance">正在初始化…</span>
+        </div>
+      </section>
+      <aside class="inspector panel" aria-label="场景属性编辑">
+        <div class="section-heading">
+          <h2>布置这个世界</h2>
+          <span class="tiny-label">EDITOR</span>
+        </div>
+        <label class="field"
+          >场景名称<input
+            id="scene-title"
+            maxlength="80"
+            value="把一座小岛送给你"
+        /></label>
+        <div class="divider"></div>
+        <div class="section-heading">
+          <h2>卡 B 的位置</h2>
+          <span id="tracking-state" class="tag">模拟</span>
+        </div>
+        <label class="slider-field"
+          >左右距离 <output id="card-x-value">29 cm</output
+          ><input
+            type="range"
+            id="card-x"
+            aria-label="卡 B 左右距离"
+            min="18.6"
+            max="42"
+            step="0.1"
+            value="29"
+        /></label>
+        <label class="slider-field"
+          >前后错位 <output id="card-z-value">2.5 cm</output
+          ><input
+            type="range"
+            id="card-z"
+            aria-label="卡 B 前后错位"
+            min="-10"
+            max="10"
+            step="0.1"
+            value="2.5"
+        /></label>
+        <label class="slider-field"
+          >旋转角度 <output id="card-yaw-value">0°</output
+          ><input
+            type="range"
+            id="card-yaw"
+            aria-label="卡 B 旋转角度"
+            min="-45"
+            max="45"
+            step="1"
+            value="0"
+        /></label>
+        <button id="align" class="full-button">将连接点对齐</button>
+        <label class="check-field"
+          ><input type="checkbox" id="occlusion" />模拟卡 B 被遮挡</label
+        >
+        <div class="divider"></div>
+        <label class="field"
+          >选中物件<select id="object-select"></select
+        ></label>
+        <div class="row-fields">
+          <label class="field"
+            >归属卡<select id="object-parent">
+              <option>A</option>
+              <option>B</option>
+            </select></label
+          ><label class="field"
+            >颜色<input type="color" id="object-color" value="#d6aa77"
+          /></label>
+        </div>
+        <label class="slider-field"
+          >左右位置 <output id="object-x-value"></output
+          ><input
+            type="range"
+            id="object-x"
+            aria-label="物件左右位置"
+            min="-8"
+            max="8"
+            step="0.1"
+        /></label>
+        <label class="slider-field"
+          >前后位置 <output id="object-z-value"></output
+          ><input
+            type="range"
+            id="object-z"
+            aria-label="物件前后位置"
+            min="-4"
+            max="4"
+            step="0.1"
+        /></label>
+        <label class="slider-field"
+          >物件转角 <output id="object-yaw-value"></output
+          ><input
+            type="range"
+            id="object-yaw"
+            aria-label="物件转角"
+            min="-180"
+            max="180"
+            step="1"
+        /></label>
+        <label class="slider-field"
+          >物件尺寸 <output id="object-scale-value"></output
+          ><input
+            type="range"
+            id="object-scale"
+            aria-label="物件尺寸"
+            min="0.3"
+            max="2"
+            step="0.05"
+        /></label>
+        <div class="row-fields">
+          <button id="duplicate">复制物件</button
+          ><button id="remove">移除物件</button>
+        </div>
+        <div class="divider"></div>
+        <div class="publish-note">
+          <span class="tiny-label">A WORLD TO KEEP</span>
+          <h3>一张卡，留住整个世界。</h3>
+          <p>
+            合成后使用总卡 C
+            恢复全部布局。内容包包含模型和连接规则，可传给另一位查看者。
+          </p>
+          <button id="restore" class="text-button">恢复上次总卡快照 ↗</button>
+        </div>
+      </aside>
+    </main>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <dialog id="help-dialog">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="关闭">×</button
+        ><span class="eyebrow">CAPTURE SOMETHING YOURS</span>
+        <h2>从一件实物开始</h2>
+        <p>
+          选择不透明、表面有纹理的刚性小物。在均匀光照下绕物体拍摄 40–80
+          张有充分重叠的照片，补拍顶部。避免反光、透明和移动物件。
+        </p>
+        <p>
+          用 COLMAP / Meshroom
+          等工具完成离线重建、裁剪和减面，在建模工具中设置尺寸与轴心，导出纹理内嵌、未压缩的
+          GLB。导入后按最高 6 cm 归一化，可再调整尺寸。
+        </p>
+        <p>
+          当前版本提供扫描模型导入；照片直接生成模型和手机实拍效果尚未验收。
+        </p>
+        <button class="primary">知道了</button>
+      </form>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
