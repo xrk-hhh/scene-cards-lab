@@ -1,0 +1,11 @@
+{
+  "$schema": "https://context7.com/schema/docs7.json",
+  "name": "拾景 · Scene Cards",
+  "colors": { "primary": "#234E43" },
+  "navigation": {
+    "groups": [
+      { "group": "开始使用", "pages": ["index", "quickstart"] },
+      { "group": "设计与验证", "pages": ["architecture", "verification"] }
+    ]
+  }
+}
