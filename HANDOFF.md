@@ -1,6 +1,6 @@
 # 当前总目标与验收标准
 
-总目标保持“实物模型输入 → 编辑组合 → 双卡同手机 AR/物理互动 → 总卡保存 → 赠送恢复”。用户进一步要求丰富视觉审美、先调研公开实现再开发、自行按需下载安装开发技能与 MCP、Markdown 整合分类。本轮视觉初版与资源工作已实现并验证；真实实物重建、目标手机 AR 和收件人试用尚无证据，不能标记整个目标完成。
+总目标保持“实物模型输入 → 编辑组合 → 双卡同手机 AR/物理互动 → 总卡保存 → 赠送恢复”。用户进一步要求丰富视觉审美、先调研公开实现再开发、自行按需下载安装开发技能与 MCP、Markdown 整合分类。本轮视觉初版、资源与本地拍摄素材整理页已实现并验证；真实实物重建、目标手机 AR 和收件人试用尚无证据，不能标记整个目标完成。
 
 当前验收与计划主文档：docs/product/PLAN.md、VISUAL-DESIGN.md；真实验证集中于 docs/development/VALIDATION.md。文档唯一入口 docs/README.md，历史资料仍在 archive，不创建重复“当前状态”页。
 
@@ -16,9 +16,13 @@
 - scripts/print_cards.mjs：可选验证工具，显式连接自有 loopback CDP，对 Page.printToPDF 使用 preferCSSPageSize，生成 output/pdf 的三份 PDF 与尺寸记录。
 - README、RUN、DATA、VALIDATION、THIRD-PARTY、TOOLING、REUSE、RESOURCES、PLAN 及在线 MDX 已同步当前事实。AGENTS.md、HANDOFF.template.md、.gitignore 的用户原有差异不纳入提交。
 
+- 追加 apps/studio/capture.html、src/capture.js/capture.css/capture-model.js/capture-archive.js：本地原图选择、临时缩略图、SHA-256去重、损坏/类型/尺寸检查、人工分组三视角、放大/移除、取消、ZIP整理后明确下载。照片只留当前页，不上传不重建；原图EXIF和字节保留，修改后旧下载撤下。手机原生details收起路线，不CSS重排焦点。工作室scan-note新增链接，Vite多入口加入capture。
+- 复用fflate0.8.4，MIT全文public/licenses/fflate-MIT.txt；ZipPassThrough逐片读取，images安全编号，capture.json对应原名和分组。tests/capture.test.js增加2项真实ZIP/边界/中途取消测试。
+- npm安装时发现Vite6.4.5官方critical公告GHSA-p4f5-76q4-ffq7，核对后补丁到6.4.6，audit为0漏洞。Context7请求6.4.6返回6.4.5配置文档，补丁依据另有官方公告；旧服务已终止，preview用6.4.6运行session4352、4173，dev当前未运行。
+
 # 已运行验证与真实结果
 
-- npm run format:check 通过；npm test 11/11；npm run build 通过（Vite 6.4.5）；python scripts/check_links.py：279 链接/锚点、33文件通过；python -m compileall -q scripts 通过。37资源字节/哈希及5技能 SKILL 哈希全部一致。
+- npm run format:check 通过；npm test 13/13；npm run build 通过（Vite 6.4.6）；python scripts/check_links.py：279 链接/锚点、33文件通过；python -m compileall -q scripts 通过。37资源字节/哈希及5技能 SKILL 哈希全部一致。
 - 真实浏览器：实际鼠标拖动小屋 x=-2.5→0.8cm 且表单同步；W/E/R/Escape切换；移除4→3→撤销4。
 - B=[.215,0,0] 对齐连接，bridge=true、crossed=true，读取elapsed=.7500000391；遮挡模拟时ready=false、elapsed=.3083333494，间隔后相同；取消后恢复并crossed。真实Rapier，不是预定动画；不是实拍遮挡。
 - Avocado真载入：assets=1、instances=5，位置[.055,.0263681365,.028]，材质完整、与小屋分开；保存草稿刷新保持模型、桥、寄语。
@@ -30,9 +34,12 @@
 - Vite仍有大块警告，主块gzip约1,010.79kB；Rapier初始化与MindAR outputEncoding废弃提示保留。少数旧浏览器CDP超时，关闭本任务会话并重开后通过，不把超时当产品成功证据。
 - 本地截图/内容包/审计 artifacts/browser/，PDF与渲染 output/pdf/ 均忽略。最终截图 aesthetic-delivery-day.png、aesthetic-delivery-dusk.png、aesthetic-mobile-final.png；不自动上传。
 
+- 拍摄页7文件检查：4正常/1重复/1损坏/1HEIC，正确保留4与显示3原因；使用自制合成小屋JPEG，非实拍。下载2图ZIP 97,265bytes后ZipFile核对原图字节/SHA/中文/分组精确一致。agent-browser默认下载曾canceled，经官方CDP对本任务浏览器上下文指定目录后completed并读文件成功；明确下载链接支持重试。
+- 320/375/768/1440无横向溢出，Enter展开路线、Esc预览焦点还原、移除焦点可达；axe320为0/46/0，1440为0/46/1（violations/passes/incomplete）。工作室6.4.6回归bridge=true/crossed=true、elapsed=.7250000378。zip库按需gzip2.64kB，主块仍gzip约1010kB。新图片证据capture-contact-sheet-final.png、capture-mobile-final.png，合成例不是重建证明。
+
 # 未完成事项与下一步第一条指令
 
-1. 先核对 git status / log 和本轮推送、Docs7最新部署。资源提交0f807a4与视觉提交614e925已正常push main。视觉部署96d36583-aa06-4600-8670-869a858ff210已读取succeeded，不能误用旧fcfa261部署代表本轮。站点及Personal已存在，不重新问公开许可或重复建站。后续状态以 docs/development/CONTEXT7.md 和工具实时读取为准。
+1. 先核对 git status / log 和本轮拍摄页推送、Docs7最新部署。视觉版49b9848部署11808e1b-5c95-443e-978e-232c1c420c09已succeeded/health issues=[]。拍摄页提交与部署由工具实时读取，不把上次视觉部署当本次。资源提交0f807a4与视觉提交614e925已正常push main。视觉部署96d36583-aa06-4600-8670-869a858ff210已读取succeeded，不能误用旧fcfa261部署代表本轮。站点及Personal已存在，不重新问公开许可或重复建站。后续状态以 docs/development/CONTEXT7.md 和工具实时读取为准。
 2. 原产品下一关需要目标手机与真实照片：三件实物摄影测量GLB，A/B同屏、纸卡遮挡恢复、12cm尺度、位置噪声/恢复时间、帧率/温升及收件人试用。没有这些输入时继续可执行的设备准备，不能声称完整验收或把公开模型冒充实拍。
 3. 新能力先读REUSE，查GitHub/官方/论文及Context7；OneEuroFilter先做同轨迹对照，摄影测量复用COLMAP/Meshroom，避免自写重建。Context7库刷新受最少10天间隔限制，禁止重试或建重复库绕过。
 
@@ -44,4 +51,4 @@
 - 保留用户AGENTS、HANDOFF.template、.gitignore原有差异，不git add -A。public/vendor/three旧副本删除曾被自动审批拒绝，保留，不绕过限制。
 - .firecrawl、artifacts、output、node_modules、dist不提交；许可证和原分发保留原字节。模型在public按需请求，不首屏拉取。
 - 真机近似共面、A为参考、离镜暂停；运行中显著移动回摆放；简单碰撞代理，不是扫描表面；包保存静态规则，不保证逐帧重放。
-- dev127.0.0.1:5173 / preview127.0.0.1:4173已运行（sessions26096/31574）。构建后旧页面动态chunk可能失效，刷新/新会话回归。agent-browser原生点击后等待具体状态，避免把旧状态当新结果。
+- 当前只有preview127.0.0.1:4173运行（session4352，Vite6.4.6）；dev未运行，旧sessions26096/31574已终止。构建后旧页面动态chunk可能失效，刷新/新会话回归。agent-browser原生点击后等待具体状态，避免把旧状态当新结果。

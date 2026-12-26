@@ -35,6 +35,14 @@
 [hidden] {
   display: none !important;
 }
+.capture-entry {
+  display: block;
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 8px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 body {
   color: var(--ink);
 }

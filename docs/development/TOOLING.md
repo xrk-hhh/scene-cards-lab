@@ -26,7 +26,7 @@ title: "开发规范、技能与 MCP"
 
 增加 Prettier 3.10.3 及 format / format:check，排除 vendor、生成资源、缓存和构建目录。用 .gitattributes 保持第三方原文和二进制字节不被换行转换破坏。
 
-Vite 从初始 6.4.1 更新至同系列 6.4.5，匹配已取得文档，重新完成测试与构建。Three / Rapier / MindAR 保留已验证固定版本，版本由 package-lock 和 vendor manifest 锁定。
+Vite 先从6.4.1更新到6.4.5；本轮安装素材打包库时 audit 指出开发服务器漏洞，核对 GHSA-p4f5-76q4-ffq7 后再补丁更新至6.4.6，重启本项目服务，重新完成测试、构建和工作室浏览器回归。npm audit 当前0漏洞；没有使用 audit fix --force。Three / Rapier / MindAR 保留已验证固定版本，版本由 package-lock 和 vendor manifest 锁定。
 
 ## 新能力的开发顺序
 

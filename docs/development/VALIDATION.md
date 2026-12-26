@@ -18,7 +18,7 @@ title: "初版验证记录"
 
 `npm run format:check` 通过，自有 HTML/CSS/JS 与测试经 Prettier 3.10.3 格式化；第三方原分发和自制生成资产被格式化排除。Git 暂存副本的 MindAR 字节哈希与 manifest 全部一致。
 
-`npm test`：11 项测试通过，0 失败。
+`npm test`：13 项测试通过，0 失败（原11项与下述拍摄素材2项）。
 
 1. 同一相机变换下的相对位置不变，图像 Y 映射为地面负 Z。
 2. 图像法线转角映射为应用 yaw。
@@ -70,6 +70,18 @@ axe 4.12.1 在主题过渡稳定后：day/dusk 均 0 violations、44 passes、1 
 本地证据在忽略的 `artifacts/browser/` 与 `output/pdf/`，例如 aesthetic-delivery-day.png、aesthetic-delivery-dusk.png、aesthetic-mobile-final.png、aesthetic-*-a11y-final.json、print-measurements.json。它们是桌面模拟，不是 AR 实拍，不随源代码自动公开。生产构建后使用新会话或刷新页面，避免旧分块哈希；少数旧浏览器会话发生 CDP 超时，关闭本任务会话后重新验证成功。
 
 Rapier 仍有内部初始化废弃提示，MindAR 仍有旧 outputEncoding 提示；未修改第三方分发来隐藏。主块 gzip 约 1,010.79 kB，Vite 大块警告保留，没有目标手机性能证据。
+
+## 拍摄素材与依赖补丁验证
+
+新增2项测试：使用真实 fflate ZIP 往返验证同名原图不覆盖、安全编号路径、中文元数据与分组映射；验证格式/数量/字节限制、无效分组、取消前/中途不修改原图。并非复制实现断言或摄影测量测试。
+
+浏览器使用本地生成的四张标记为 SYNTHETIC QA FIXTURE 的 JPEG，不是实物照片。7个输入中4张正常、1个同内容重复、1个损坏、1个不支持HEIC：4张加入、3项原因正确；人工改分组、放大与Escape焦点恢复、移除及焦点落回剩余照片通过。导出最终是“整理→明确下载链接”，修改后旧链接撤下。
+
+实际浏览器下载 `scene-cards-capture.zip`（97,265 bytes的两图验证包），Python ZipFile重新打开核对中文物件名、人工分组、所有原图字节及SHA-256完全一致。自动化工具默认下载曾返回 canceled；通过官方 Browser.setDownloadBehavior 对本任务浏览器上下文显式指定本地目录后，收到 completed/filePath并读取文件成功。没有把页面“发起下载”提示当作成功证据。
+
+320 / 375 / 768 / 1440 px未见横向溢出，手机拍摄路线默认折叠，Enter可展开；所有入口仍可达。axe4.12.1：320为0 violations / 46 passes / 0 incomplete，1440为0 / 46 / 1（视具体提示与canvas判定）；未测NVDA。首轮发现路线说明对比度4.1后已加深并复验。最终截图 capture-contact-sheet-final.png、capture-mobile-final.png 在忽略的artifacts/browser，不代表实拍成果。
+
+Vite修补至6.4.6，fflate固定0.8.4；安装审计从已披露的1 critical变为0漏洞。本次生产构建通过，工作室原生连接/释放回归 bridge=true、crossed=true，elapsed=.7250000378；主块gzip约1,010.15kB的大块警告仍存在。采集模块JS gzip约4.8kB，ZIP库gzip约2.64kB且按需载入，没有把物理和跟踪包加到拍摄页。
 
 ## 尚未验收
 

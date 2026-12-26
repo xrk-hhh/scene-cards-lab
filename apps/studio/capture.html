@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5f8f4" />
+    <title>拾景 · 从一件实物开始</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <a class="skip-link" href="#capture-main">跳到拍摄素材</a>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="返回拾景工作室"
+        ><span class="brand-mark">拾</span
+        ><span>拾景<small>Scene Cards</small></span></a
+      >
+      <div class="breadcrumb">实物采集 / 拍摄素材</div>
+      <a class="support-back" href="./?panel=library">返回工作室</a>
+    </header>
+    <main class="capture-page" id="capture-main" tabindex="-1">
+      <header class="capture-intro">
+        <div>
+          <p class="gift-kicker">Keep something real</p>
+          <h1>从一件实物开始。</h1>
+          <p>
+            绕着它走一圈，把每个细节留下来。先整理照片，再把重建的模型带回小岛。
+          </p>
+        </div>
+        <div class="capture-local">
+          <span class="icon" data-icon="box" aria-hidden="true"></span
+          ><span>只在本机整理<small>照片不会上传 · 关闭前请导出</small></span>
+        </div>
+      </header>
+      <div class="capture-layout">
+        <aside class="capture-guide" aria-label="拍摄路线与物件信息">
+          <details id="capture-route" class="capture-route-guide" open>
+            <summary><h2>拍摄路线：一件物品，三组视角</h2></summary>
+            <div class="capture-orbit" aria-hidden="true">
+              <svg viewBox="0 0 300 220" fill="none">
+                <ellipse
+                  cx="150"
+                  cy="128"
+                  rx="117"
+                  ry="43"
+                  stroke="currentColor"
+                  stroke-dasharray="4 6"
+                />
+                <ellipse
+                  cx="150"
+                  cy="93"
+                  rx="89"
+                  ry="29"
+                  stroke="currentColor"
+                  opacity=".5"
+                />
+                <path
+                  d="M121 115v-38l29-20 29 20v38l-29 18-29-18Z"
+                  fill="#dce6d4"
+                  stroke="currentColor"
+                />
+                <path d="m121 77 29 18 29-18m-29 18v38" stroke="currentColor" />
+                <circle cx="40" cy="141" r="7" fill="#bc934d" />
+                <circle cx="221" cy="76" r="5" fill="#557c86" />
+                <path
+                  d="m253 147 8-7-11-3"
+                  stroke="currentColor"
+                  stroke-width="2"
+                /></svg
+              ><span>移动相机，保持物件不动</span>
+            </div>
+            <ol class="capture-route">
+              <li>
+                <strong>平视环绕</strong>
+                <p>每走一小步拍一张，让相邻照片保留充分重叠。</p>
+              </li>
+              <li>
+                <strong>俯视环绕</strong>
+                <p>稍抬高相机，再走一圈，补全顶部与转折。</p>
+              </li>
+              <li>
+                <strong>顶部与补拍</strong>
+                <p>检查缝隙和遗漏。光照、背景和物件位置保持稳定。</p>
+              </li>
+            </ol>
+            <p class="capture-tip">
+              优先选有纹理、不透明的刚性小物，避开玻璃和镜面。40–80
+              张可作起点；数量不代表覆盖充分。
+            </p>
+          </details>
+          <label class="field"
+            >物件名称<input
+              id="capture-name"
+              maxlength="60"
+              autocomplete="off"
+              placeholder="例如：桌边的小陶屋"
+          /></label>
+          <label class="field"
+            >拍摄备注<textarea
+              id="capture-notes"
+              maxlength="600"
+              rows="3"
+              placeholder="尺寸、光照、拍摄时遇到的问题…"
+            ></textarea>
+          </label>
+          <details class="capture-next">
+            <summary>整理完照片，接下来做什么？</summary>
+            <p>
+              导出并解压素材包，把 images 文件夹交给
+              <a
+                href="https://colmap.github.io/tutorial.html"
+                target="_blank"
+                rel="noopener"
+                >COLMAP 官方流程</a
+              >
+              或
+              <a
+                href="https://alicevision.org/#meshroom"
+                target="_blank"
+                rel="noopener"
+                >Meshroom</a
+              >
+              重建。整理网格后导出自包含 GLB，回工作室导入。
+            </p>
+            <p>
+              本页检查文件，不会从照片生成模型，也无法自动判断重叠、清晰度与材质是否合适。
+            </p>
+          </details>
+        </aside>
+        <section
+          id="capture-workbench"
+          class="capture-workbench"
+          aria-labelledby="photos-heading"
+        >
+          <div class="capture-toolbar">
+            <div>
+              <h2 id="photos-heading">你的拍摄素材</h2>
+              <p id="capture-count">还没有照片</p>
+            </div>
+            <button id="add-photos" class="primary">添加本地照片</button>
+          </div>
+          <input
+            id="photo-files"
+            type="file"
+            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+            multiple
+            hidden
+          />
+          <div class="capture-options">
+            <label for="capture-group">新照片放入</label
+            ><select id="capture-group">
+              <option value="level">平视环绕</option>
+              <option value="upper">俯视环绕</option>
+              <option value="detail">顶部与补拍</option></select
+            ><span>可分批添加，在每张照片下调整</span>
+          </div>
+          <p class="capture-limits">
+            JPG / PNG / WebP，每张 ≤16 MiB，最多120张、总计160 MiB。HEIC
+            请先转换；图片仅保留在当前页面。
+          </p>
+          <p
+            id="capture-status"
+            class="capture-status"
+            role="status"
+            aria-live="polite"
+          >
+            先从平视的一圈照片开始。
+          </p>
+          <progress
+            id="capture-progress"
+            max="100"
+            value="0"
+            aria-label="照片处理进度"
+            hidden
+          ></progress>
+          <div id="capture-empty" class="capture-empty">
+            <span class="capture-empty-frame" aria-hidden="true"
+              ><svg viewBox="0 0 100 90" fill="none">
+                <path
+                  d="M12 20h76v55H12zM12 61l23-22 17 16 11-10 25 25"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <circle cx="66" cy="35" r="6" fill="currentColor" /></svg
+            ></span>
+            <h3>让你的实物，成为主角。</h3>
+            <p>
+              照片会显示在这里。放大查看、分组和移除后，导出一份有序素材包。
+            </p>
+          </div>
+          <ul id="photo-grid" class="photo-grid" aria-label="已选照片"></ul>
+          <details id="capture-issues" class="capture-issues" hidden>
+            <summary id="issues-summary">有文件未加入</summary>
+            <ul id="issue-list"></ul>
+          </details>
+          <div id="capture-review" class="capture-review" hidden>
+            <h3>导出前，再看一遍</h3>
+            <ul id="capture-reminders"></ul>
+            <p>
+              放大检查焦点和反光，再确认相邻视角有重叠。本页不对重建成功率评分。
+            </p>
+          </div>
+          <footer class="capture-export">
+            <p>
+              下载包含原图与分组清单的 ZIP。<small
+                >保留原始字节与 EXIF，分享前请自行检查位置等信息。</small
+              >
+            </p>
+            <button id="cancel-capture" hidden>取消处理</button
+            ><button id="export-capture" class="primary" disabled>
+              导出拍摄素材包
+            </button>
+            <a
+              id="download-capture"
+              class="capture-download"
+              download="scene-cards-capture.zip"
+              hidden
+              >下载已整理素材包</a
+            >
+          </footer>
+        </section>
+      </div>
+    </main>
+    <dialog id="photo-dialog" aria-labelledby="photo-dialog-title">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="关闭照片">×</button>
+        <h2 id="photo-dialog-title">查看照片</h2>
+        <p id="photo-dialog-info"></p>
+        <img id="photo-preview" alt="" /><button class="primary">
+          返回照片列表
+        </button>
+      </form>
+    </dialog>
+    <script type="module" src="/src/capture.js"></script>
+  </body>
+</html>

@@ -9,7 +9,8 @@ title: "第三方代码与素材"
 | Three.js | 0.160.1 | MIT | npm lock；构建可访问 `/licenses/Three-MIT.txt` |
 | Rapier JS compat | 0.19.3 | Apache-2.0 | npm lock；`/licenses/Apache-2.0.txt` |
 | MindAR | 1.2.5 | MIT | `apps/studio/vendor/mindar/`，保留原分发与 LICENSE，manifest 含 SHA-256 |
-| Vite | 6.4.5 | MIT 与其依赖通知 | 开发构建依赖，npm 包 LICENSE.md 含依赖说明 |
+| Vite | 6.4.6 | MIT 与其依赖通知 | 开发构建依赖，npm 包 LICENSE.md 含依赖说明 |
+| fflate | 0.8.4 | MIT | 拍摄素材 ZIP，按需加载；完整通知 `/licenses/fflate-MIT.txt` |
 | Lucide Static | 1.96.0 | ISC 与部分 Feather MIT | 选用 30 个本地 SVG，完整通知在 `/licenses/Lucide.txt` |
 | Cormorant Garamond | Fontsource 6.0.0 | SIL OFL-1.1 | 两个本地 WOFF2，许可在 `/licenses/Cormorant-Garamond-OFL.txt` |
 | Avocado 示例 | Microsoft / Khronos Sample Assets | CC0-1.0 | `apps/studio/public/samples/avocado/Avocado.glb`；metadata 在 `resources/samples/avocado`；手绘纹理样例，不是本项目扫描 |

@@ -9,3 +9,4 @@ apps/studio/public/licenses/Cormorant-Garamond-OFL.txt -text
 resources/** -text
 resources/skills/manifest.json text eol=lf
 resources/visual-manifest.json text eol=lf
+apps/studio/public/licenses/fflate-MIT.txt -text

@@ -24,6 +24,12 @@ JSON 入站验证版本、ID 唯一性、有限数值、资产引用、范围与
 
 `packScene` 深复制并递增 revision，不修改草稿。IndexedDB `scenes` object store 分别使用 draft / published 两个 key。导出 JSON 不含 Blob URL、对象实例或 WebAssembly 引擎快照，换浏览器只需相同版本的应用及内容包。恢复静态布局和规则，物理小球从初始状态开始，不承诺继续某一帧或跨设备确定性重放。
 
+## 拍摄素材包（独立于场景包）
+
+拍摄 ZIP 不是可导入工作室的总卡 JSON，不占用场景 schema。内部 `capture.json` 使用 `kind: scene-cards-capture`、`schemaVersion: 1`；`object` 为name/notes，`photos` 每项包含编号path、originalName、group、bytes、width、height、sha256。group固定level/upper/detail，对应人工拍摄视角，不是自动位姿估计。`summary` 仅记录数量、分组和人工复看提醒。
+
+图片按 `images/0001.jpg` 等安全编号路径保存，重名原图不覆盖；导出保留原字节与EXIF，不把缩略图当原图。最多120图、每图16MiB、总计160MiB，文件结构不声明已完成重建，也不包含相机标定或重建网格。
+
 ## 跟踪坐标
 
 同帧 MindAR anchor A/B 矩阵位于相机参考下，用 `inverse(M_A) × M_B` 取消共同相机变换；平移按目标宽 0.12 m 换算，图像坐标 `(x,y,z)` 映射为应用地面 `(x,z,-y)`。图像 Z 轴旋转转为应用 Y 轴 yaw。渲染通过逆基底变换和米到 marker 单位缩放贴回参考锚点。

@@ -21,6 +21,9 @@ export default defineConfig({
         cards: fileURLToPath(
           new URL('./apps/studio/cards.html', import.meta.url),
         ),
+        capture: fileURLToPath(
+          new URL('./apps/studio/capture.html', import.meta.url),
+        ),
         compile: fileURLToPath(
           new URL('./apps/studio/compile.html', import.meta.url),
         ),
