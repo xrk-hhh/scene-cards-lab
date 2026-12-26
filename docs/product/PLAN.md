@@ -41,4 +41,6 @@
 - `tests/`：坐标、跟踪状态、保存恢复和物理验证。
 - `artifacts/`：截图与验证输出（不作为源代码提交）。
 - `.firecrawl/`：原始网页检索缓存（本地忽略）。
-- 根目录 `ROUND*.md` 等历史研究保留，避免破坏已有链接。
+- `docs/archive/ideation/`：历史 ROUND、IDEAS 与旧总表；保留编号并迁移链接。
+- `docs/archive/handoffs/`：历史交接快照。
+- `docs/README.md` 为文档总索引，各类事实只维护一份主要文档。

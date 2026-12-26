@@ -2,6 +2,14 @@
 
 本记录区分程序验证、桌面浏览器操作和仍需真实设备的实验。应用为技术初版，不是完成真实扫描与手机送礼试用的产品。
 
+## 文档整理验证
+
+文档分为 product / research / development / archive，入口为 [文档总索引](../README.md)。旧选题、轮次、K7 素材和旧交接已移动，分析内容与原编号保留；重复的状态快照只留归档，不作为当前事实来源。
+
+`python scripts/check_links.py` 检查 267 处本地 Markdown/MDX 链接与锚点通过，覆盖 31 份文档。另检查历史轮次正文在忽略链接迁移和归档注记后保持一致，K7 原几何与图像内容未变，Docs7 导航引用的 MDX 页面全部存在。
+
+`context7.json` 将当前检索范围限定在 docs 并排除 docs/archive。首次 Docs7 构建 succeeded，四个公开页面及 llms.txt 均返回 200；后续分类提交对应的部署结果以 [接入状态](CONTEXT7.md) 为准。
+
 ## 自动检查
 
 `npm run format:check` 通过，自有 HTML/CSS/JS 与测试经 Prettier 3.10.3 格式化；第三方原分发和自制生成资产被格式化排除。Git 暂存副本的 MindAR 字节哈希与 manifest 全部一致。

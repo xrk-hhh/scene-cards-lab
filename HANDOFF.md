@@ -4,7 +4,7 @@
 
 当前已交付可运行技术初版。桌面编辑、真实物理、GLB 导入、总卡包导出和独立会话恢复已验证；手机 AR 与真实实物重建尚未验收。不得把模拟当真机结果。目标效果与阶段验收见 docs/product/PLAN.md。
 
-插入任务 Context7 已完成接入；Docs7 尚被订阅约束阻塞，用户选择待答复，详见下方下一步。
+Context7 和 Docs7 均已接通。用户明确同意公开仓库后已改为 public，Docs7 首次部署 succeeded，Context7 索引 complete。最新追加任务为整合分类 Markdown：已将产品、研究、开发、历史分层，统一入口 docs/README.md，并迁移链接。
 
 # 已完成改动清单
 
@@ -14,11 +14,13 @@
 - src/ar.js：复用 MindAR，A/B 相对坐标、12 cm 尺度、A 丢失隐藏暂停、共面限制、运行中显著移动转摆放；总卡 C 忽略 A/B 入口。真机尚未测。
 - public/targets：自制 A/B/C SVG、浏览器实际编译的 scene-cards.mind（1,293,708 字节）。cards.html 打印页与 compile.html 本地图案编译器可用。
 - vendor/mindar：固定 1.2.5 原分发、LICENSE 和 SHA-256 manifest；通过 Vite 与应用共享 Three 依赖，不修改第三方代码。public/vendor/three 为未使用的早期副本，删除被自动审批拒绝后保留并记录，不绕过限制。
-- docs/research/REUSE.md：GitHub、论文和官方文档依据及复用矩阵；docs/development：RUN、DATA、VALIDATION、THIRD-PARTY、TOOLING、CONTEXT7 等；根 README 更新为实际初版导航，历史 ROUND 文档保持。
+- docs/README.md：唯一文档总索引。docs/product：PLAN 与 FEASIBILITY；docs/research：REUSE；docs/development：RUN、DATA、VALIDATION、THIRD-PARTY、TOOLING、CONTEXT7。
+- docs/archive/ideation：旧总表 INDEX、IDEAS、rounds/ROUND3–11、assets/K7；docs/archive/handoffs：过去交接与重复状态快照，均加归档注记。旧文件编号、分析内容和显式锚点保留，相对链接迁移。根目录只留 README / AGENTS / HANDOFF 及用户原有交接模板。
+- docs/docs.json 与四个 MDX：面向读者的在线文档入口，主要事实仍链接到分类文档，避免重复维护多份当前状态。
 - scripts/：卡图和合成 GLB fixture 生成、vendor 下载、编译目标保存、文档链接检查、可选 Context7 MCP/REST 后备客户端。
 - tests/core.test.js：8 项有意义的核心不变量与真实物理对照；tests/fixtures/pipeline-cube.glb 为自制合成测试几何，不是扫描结果。
 - 固定依赖：Three 0.160.1、Rapier compat 0.19.3、Vite 6.4.5、Prettier 3.10.3；有 lock、格式化配置、忽略规则及二进制/原分发换行保护。
-- 用户授权后使用现有 GitHub CLI 登录创建私有 https://github.com/xrk-hhh/scene-cards-lab ，设 origin，提交并推送 main。初版提交 1fb678f；最终文档补充提交号以 git log -1 核对。
+- GitHub https://github.com/xrk-hhh/scene-cards-lab 已按用户明确答复改为 public 并推送 main。初版提交 1fb678f，Docs7 页面配置提交 9c6e789；最终整理提交号用 git log -1 核对。
 - 官方 openai/skills 的 Playwright skill 已通过 installer download 模式安装；现有 Context7、Firecrawl、agent-browser、UI 技能按需使用。没有覆盖用户已有自定义技能。
 
 # 已运行验证与真实结果
@@ -32,20 +34,21 @@
 - Git 暂存 vendor 字节与 manifest SHA-256 一致；.firecrawl、dist、node_modules、artifacts 均未进入版本控制。缓存和截图留本地 artifacts/browser/，最终截图 studio-final.png。
 - 首次 installer list HTTP403；Git 路径 SSH reset；download 模式成功。Node ctx7 曾 fetch failed，Python 经系统代理成功；现在两个 Context7 MCP 已直接可调用。
 - Admin list_teamspaces 核实 Personal，ID 4605a89d-918d-4678-b375-ea2ea27aeda1，owner、free、docs7ProEnabled=false。
-- Docs7 create_site 使用 private repo/main/docs、context7_index=true、setup_id=d3a8b0df7e814501，返回 HTTP403 docs7_pro_required：私有仓库必须公共 Docs7 托管并单独购买 Docs7 Pro。随后的 list_sites 确认 total=0。未创建站点、未获得 deploymentId、未购买或公开仓库。
+- Docs7 初次 private 请求被 docs7_pro_required 阻塞；用户随后明确允许公开并继续，改 public 后建站成功。site_id=7cd065d4-f3ae-419b-b3e7-98bd159a1a05，首次 deployment_id=dda1a54f-954c-49fc-abe5-851da88aa57b，succeeded。https://xrk-hhh-scene-cards-lab.docs7.io 的首页、quickstart、architecture、verification、llms.txt 均 HTTP200；真实浏览器已打开。GitHub App access=ok。
+- Context7 库 /xrk-hhh/scene-cards-lab 首次索引 complete，15 pages、8 snippets、23550 tokens。未购买订阅。Setup ID d3a8b0df7e814501 已用于创建，无需再创建重复站点。
 - 删除未使用 public/vendor/three 副本的清理命令被自动审批拒绝（blocked by policy）；保留目录，没有绕过。
 
 # 未完成事项与下一步第一条指令
 
-1. 先核对用户对待定问题的回复：Docs7 的选择已通过异步问题提出——保持私有暂缓、允许公开仓库继续、或用户本人开通 Docs7 Pro。必须获得具体答复，不能把默认选项当授权。若公开，应说明会公开当前代码/研究文档及历史；只有获准后才能改 visibility。若私有托管，平台的 publication consent 仍需本人完成。Setup ID 始终 d3a8b0df7e814501。当前不反复重试创建。
+1. 先读 docs/README.md、docs/product/PLAN.md、docs/development/VALIDATION.md。文档整理已完成本地迁移；若接续点在同步前，核对 git status 并完成分类提交，随后读取本次 push 对应的 Docs7 最新 deployment，等到 succeeded（失败则读 health/logs），不要停留在旧构建成功。站点已存在，不再问公开许可或重新建站。
 2. 原型下一阶段优先目标手机实测 A/B 同屏、真实遮挡/恢复、卡图 12 cm 尺度、位置噪声和延迟；准备三件真实实物的摄影测量 GLB，记录整理和失败情况。复用 COLMAP/Meshroom，不重写重建；下一种跟踪滤波先复用 OneEuroFilter 做轨迹对照。
 3. 公开资料优先：先更新 REUSE 的候选和依据，查库 API 用 Context7 MCP resolve-library-id → query-docs，固定当前版本再做小试验；保留未完成真机验证的说明。
 
 # 关键约束与已排雷结论
 
-- 用户后续授权已覆盖旧交接的“不创建远程仓库/不 push”限制；本轮已创建并推送私有仓库。不要将历史限制误当当前用户偏好，也不要未经明确同意公开仓库或购买订阅。
+- 用户后续授权已覆盖旧交接的“不创建远程仓库/不 push”限制；本轮已创建并推送，随后按用户明确答复改 public。不要将历史限制误当当前用户偏好；没有付费订阅授权。
 - 最新 Context7 规则是 MCP，不再强制 ctx7 CLI。两个 MCP 均已加载，普通文档与 Personal 管理调用已成功；不需再次索要登录或 API Key。
-- Docs7 Pro 与 Context7 Pro 是独立订阅；当前平台错误不是 OAuth 或代码构建失败，不能用换参数或另外建重复站点绕过。
+- Docs7 Pro 与 Context7 Pro 是独立订阅；本轮按用户选择公开后已解除 private 的计划限制，未购买。当前 Docs7 已在线，不要沿用过去阻塞状态。
 - 摄影测量异步外部生成 → GLB 导入 → 编辑/互动是初版输入边界。没有真实照片与指定手机，不能声称完整扫描/送礼终验。
 - 12 cm 指完整图案宽；A 是参考，离镜暂停。只支持近似共面场景。卡片和物理的冲突由摆放/运行分开处理，运行中显著移动会暂停，不是任意移动下持续稳定的最终算法。
 - imported GLB 保留原材质，颜色控件禁用；代理碰撞不是扫描表面。包保存静态布局与规则，不保存连续运行帧或保证跨平台物理重放。

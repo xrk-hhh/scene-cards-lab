@@ -1,0 +1,12 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "拾景 · Scene Cards",
+  "description": "Composable AR scene cards: reusable tracking and physics, GLB editing, portable total-card scene packages, and measured prototype boundaries.",
+  "folders": ["docs"],
+  "excludeFolders": ["docs/archive"],
+  "rules": [
+    "Use docs/README.md as the documentation map and each linked primary document as its source of truth.",
+    "Distinguish desktop simulation and synthetic GLB checks from pending real-phone AR and real-object reconstruction validation.",
+    "Research and reuse public implementations before adding new capabilities."
+  ]
+}

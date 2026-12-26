@@ -6,7 +6,7 @@
 
 - Context7 MCP：resolve-library-id / query-docs 已实际调用。查库 API 优先用它；项目锁版本时携带版本号，服务返回近似版本则明确记录。
 - Context7 Admin MCP：list_teamspaces 已实际调用，确认 Personal owner teamspace；Docs7 状态见 [Context7 记录](CONTEXT7.md)。账号凭据由连接器持有，不写入项目。
-- GitHub CLI：使用现有已登录账号创建私有 `xrk-hhh/scene-cards-lab`，设置 origin。仓库创建与同步获得本轮授权，不更改其他项目。
+- GitHub CLI：使用现有已登录账号创建 `xrk-hhh/scene-cards-lab` 并设置 origin；其后按用户明确同意改为 public，完成推送和 Docs7 建站。仓库创建与同步获得本轮授权，不更改其他项目。
 - Firecrawl：公开 GitHub、论文和网页研究。原始缓存保留本地 `.firecrawl/`，研究结论与链接进入 `docs/research/`。
 - agent-browser 0.39.1：本地 Chromium 实际交互、独立接收会话、卡图编译、截图和 axe 检查；本轮按已验证版本使用，没有为追求 latest 擅自更换测试工具。
 
@@ -29,4 +29,4 @@ Vite 从初始 6.4.1 更新至同系列 6.4.5，匹配已取得文档，重新�
 3. 记录复用选择、许可证、硬件与边界，做最小可运行试验。
 4. 代码、脚本、文档、测试和输出分类；保留原有研究链接。
 5. 运行与改动相关的真实验证，不把桌面模拟、语法通过或构建通过说成真机验收。
-6. 再同步代码与文档。私有开发仓库不自动意味着公开文档托管已获同意，需遵守 Docs7 的平台授权和发布要求。
+6. 再同步代码与文档。公开或购买服务必须有明确授权；本轮用户已明确同意公开仓库并接入 Docs7，未授权付费订阅。
