@@ -83,6 +83,10 @@ Rapier 仍有内部初始化废弃提示，MindAR 仍有旧 outputEncoding 提�
 
 Vite修补至6.4.6，fflate固定0.8.4；安装审计从已披露的1 critical变为0漏洞。本次生产构建通过，工作室原生连接/释放回归 bridge=true、crossed=true，elapsed=.7250000378；主块gzip约1,010.15kB的大块警告仍存在。采集模块JS gzip约4.8kB，ZIP库gzip约2.64kB且按需载入，没有把物理和跟踪包加到拍摄页。
 
+## Android 验收准备
+
+用户选定Android + Chrome。已阅读Chrome官方USB转发并通过Context7核对AOSP adb reverse语法，RUN列出5173/4173与调试端口的区别；未在环境发现adb，也未连接实体手机，所有命令与步骤都不是已执行的真机证据。目标机型/版本、3轮真实遮挡恢复、10分钟帧率温升和收件人测试仍待记录。
+
 ## 尚未验收
 
 - 真机 A/B 同屏识别、真实遮挡、参考卡丢失、恢复延迟、12 cm 尺度校验和相对定位误差。

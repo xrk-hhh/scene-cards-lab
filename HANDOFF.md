@@ -18,7 +18,7 @@
 
 - 追加 apps/studio/capture.html、src/capture.js/capture.css/capture-model.js/capture-archive.js：本地原图选择、临时缩略图、SHA-256去重、损坏/类型/尺寸检查、人工分组三视角、放大/移除、取消、ZIP整理后明确下载。照片只留当前页，不上传不重建；原图EXIF和字节保留，修改后旧下载撤下。手机原生details收起路线，不CSS重排焦点。工作室scan-note新增链接，Vite多入口加入capture。
 - 复用fflate0.8.4，MIT全文public/licenses/fflate-MIT.txt；ZipPassThrough逐片读取，images安全编号，capture.json对应原名和分组。tests/capture.test.js增加2项真实ZIP/边界/中途取消测试。
-- npm安装时发现Vite6.4.5官方critical公告GHSA-p4f5-76q4-ffq7，核对后补丁到6.4.6，audit为0漏洞。Context7请求6.4.6返回6.4.5配置文档，补丁依据另有官方公告；旧服务已终止，preview用6.4.6运行session4352、4173，dev当前未运行。
+- npm安装时发现Vite6.4.5官方critical公告GHSA-p4f5-76q4-ffq7，核对后补丁到6.4.6，audit为0漏洞。Context7请求6.4.6返回6.4.5配置文档，补丁依据另有官方公告；旧服务已终止，preview用6.4.6运行session4352、4173，dev随后重启为session76257。
 
 # 已运行验证与真实结果
 
@@ -39,8 +39,8 @@
 
 # 未完成事项与下一步第一条指令
 
-1. 先核对 git status / log 和本轮拍摄页推送、Docs7最新部署。视觉版49b9848部署11808e1b-5c95-443e-978e-232c1c420c09已succeeded/health issues=[]。拍摄页提交与部署由工具实时读取，不把上次视觉部署当本次。资源提交0f807a4与视觉提交614e925已正常push main。视觉部署96d36583-aa06-4600-8670-869a858ff210已读取succeeded，不能误用旧fcfa261部署代表本轮。站点及Personal已存在，不重新问公开许可或重复建站。后续状态以 docs/development/CONTEXT7.md 和工具实时读取为准。
-2. 原产品下一关需要目标手机与真实照片：三件实物摄影测量GLB，A/B同屏、纸卡遮挡恢复、12cm尺度、位置噪声/恢复时间、帧率/温升及收件人试用。没有这些输入时继续可执行的设备准备，不能声称完整验收或把公开模型冒充实拍。
+1. 先核对 git status / log 和本轮拍摄页推送、Docs7最新部署。视觉版49b9848部署11808e1b-5c95-443e-978e-232c1c420c09已succeeded/health issues=[]。拍摄页本地提交ae65c08；push连续Connection reset/timeout/schannel失败，远端上次仍49b9848，须先核对后正常重试，不强推。拍摄页部署由工具实时读取，不把上次视觉部署当本次。资源提交0f807a4与视觉提交614e925已正常push main。视觉部署96d36583-aa06-4600-8670-869a858ff210已读取succeeded，不能误用旧fcfa261部署代表本轮。站点及Personal已存在，不重新问公开许可或重复建站。后续状态以 docs/development/CONTEXT7.md 和工具实时读取为准。
+2. 用户已回复选定Android手机+Chrome；RUN已按Chrome官方USB转发和AOSP adb reverse核对写入步骤。未发现adb、未连接实体手机。原产品下一关需要目标手机与真实照片：三件实物摄影测量GLB，A/B同屏、纸卡遮挡恢复、12cm尺度、位置噪声/恢复时间、帧率/温升及收件人试用。没有这些输入时继续可执行的设备准备，不能声称完整验收或把公开模型冒充实拍。
 3. 新能力先读REUSE，查GitHub/官方/论文及Context7；OneEuroFilter先做同轨迹对照，摄影测量复用COLMAP/Meshroom，避免自写重建。Context7库刷新受最少10天间隔限制，禁止重试或建重复库绕过。
 
 # 关键约束与已排雷结论
@@ -51,4 +51,4 @@
 - 保留用户AGENTS、HANDOFF.template、.gitignore原有差异，不git add -A。public/vendor/three旧副本删除曾被自动审批拒绝，保留，不绕过限制。
 - .firecrawl、artifacts、output、node_modules、dist不提交；许可证和原分发保留原字节。模型在public按需请求，不首屏拉取。
 - 真机近似共面、A为参考、离镜暂停；运行中显著移动回摆放；简单碰撞代理，不是扫描表面；包保存静态规则，不保证逐帧重放。
-- 当前只有preview127.0.0.1:4173运行（session4352，Vite6.4.6）；dev未运行，旧sessions26096/31574已终止。构建后旧页面动态chunk可能失效，刷新/新会话回归。agent-browser原生点击后等待具体状态，避免把旧状态当新结果。
+- 当前只有preview127.0.0.1:4173运行（session4352，Vite6.4.6）；dev也已用6.4.6重启session76257、5173，旧sessions26096/31574已终止。构建后旧页面动态chunk可能失效，刷新/新会话回归。agent-browser原生点击后等待具体状态，避免把旧状态当新结果。

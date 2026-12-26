@@ -49,9 +49,21 @@ npm run dev
 - 打开 `/cards.html`，选择全套 / A+B / 仅 C，以 A4、100% 实际大小打印；完整图案为 12 × 15 cm，不是白纸宽度。C 页可显示已发布快照的寄语，位于图案外。关闭“适合纸张”等缩放并用尺测量；A/B/C 编译顺序固定。
 - 项目已附自制图案和浏览器实际编译得到的 `public/targets/scene-cards.mind`。无需用户先准备 marker 文件。
 - 点击“摄像头 AR”后授权相机。来源卡模式同时看 A/B；总卡模式只看 C。卡片需在同一平面、尺度一致；明显倾斜或高差会暂停。
-- localhost 或可信 HTTPS 才能使用相机。手机访问电脑局域网 HTTP 通常不具备安全上下文；本轮未部署 HTTPS 或安装手机证书，不能把 HTTP 地址当手机 AR 可用结果。
+- localhost 或可信 HTTPS 才能使用相机。手机访问电脑局域网 HTTP 通常不具备安全上下文；可按下述Android USB转发访问localhost；本轮未部署 HTTPS 或安装手机证书，不能把 HTTP 地址当手机 AR 可用结果。
 - A 丢失时隐藏全部 AR 场景并暂停物理；B 丢失时不猜其移动。重新定位限速平滑并驻留后才继续。运行中显著移动卡片时回到摆放态，需要稳定后重置小球。首版通过此明确模式约束避免追踪与刚体的硬冲突。
 - 总卡与 A/B 不会同时重复实例化：C 模式只接受 C，A/B 模式忽略 C。
+
+### Android + Chrome 真机路径
+
+用户已选定 Android 手机与 Chrome 为验收平台。优先使用 USB 端口转发，保持电脑服务器监听本机，不需要把开发服务器暴露到局域网。当前环境未发现 adb，尚未连接或控制任何手机。
+
+1. 电脑运行 `npm run dev`，确认显示 `http://127.0.0.1:5173/`。如做发布性能验收，用 `npm run build` / `npm run preview` 的4173，不能混记开发/生产结果。
+2. 手机开启开发者选项与USB调试，数据线连接电脑；由本人确认手机上的授权提示。电脑Chrome打开 `chrome://inspect/#devices`，勾选 Discover USB devices，找到该手机。
+3. 按 [Chrome 官方 USB 转发指南](https://developer.chrome.com/docs/devtools/remote-debugging/local-server#usb-port-forwarding)，Port forwarding 添加手机端口5173 → 电脑 `127.0.0.1:5173`，勾选启用。生产预览则用4173 → `127.0.0.1:4173`。不要把用于Chrome调试的9222端口与应用端口混淆。
+4. 在手机Chrome打开 `http://localhost:5173/`（或4173），进入摄像头AR后允许相机。localhost被作为可信本地来源；若仍不可用，先检查端口转发、USB授权和Chrome网站相机权限，不能用不安全局域网HTTP替代或关闭浏览器安全限制。
+5. 已安装官方Platform Tools时可用替代命令：`adb devices -l`确认状态为device，多机时明确选择序列号，再执行 `adb -s SERIAL reverse tcp:5173 tcp:5173`。`adb -s SERIAL reverse --list`核对，结束后 `adb -s SERIAL reverse --remove tcp:5173`。这些命令目前仅由官方文档核对，未在真实手机执行。
+
+真机记录按 [验证记录的待验收项](VALIDATION.md#尚未验收)：记录机型/Android与Chrome版本、开发或生产构建、光照、卡宽实测和相机距离；A/B同屏、慢慢接近、遮挡B、遮挡A、移出再回来各做至少3次。分别记录是否暂停/隐藏、恢复耗时、误连接与跳变，不能用桌面勾选模拟填表。随后运行10分钟观察帧率与温升，再测试总卡C和接收者独立导入。三件实物重建输入及GLB减面结果也须保留来源记录。
 
 重新编译：打开 `/compile.html`，点开始并下载文件，放回 `apps/studio/public/targets/scene-cards.mind`。维护脚本 `save_targets.py` 可保存浏览器工具的 base64 结果。
 
