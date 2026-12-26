@@ -2,3 +2,8 @@ apps/studio/vendor/** -text
 apps/studio/public/vendor/** -text
 *.mind binary
 *.glb binary
+apps/studio/public/icons/** -text
+apps/studio/public/fonts/** -text
+apps/studio/public/licenses/Lucide.txt -text
+apps/studio/public/licenses/Cormorant-Garamond-OFL.txt -text
+resources/** -text

@@ -1,0 +1,263 @@
+{
+  "resources": [
+    {
+      "path": "apps/studio/public/icons/move-3d.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/move-3d.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 395,
+      "sha256": "6604af654c136a2818019a4e855ef57b3d71ad6c426f1993455e974b70d6a2eb"
+    },
+    {
+      "path": "apps/studio/public/icons/rotate-3d.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/rotate-3d.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 436,
+      "sha256": "16b60fc9f2dcd4d6fb7aeaed9c7edd56828fdf894fa3de9e8c8a6473cbd960f1"
+    },
+    {
+      "path": "apps/studio/public/icons/scaling.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/scaling.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 438,
+      "sha256": "16fbbd302b2d044567a15f2314e141f64dd0a6a848d6553430be94bd66741e5b"
+    },
+    {
+      "path": "apps/studio/public/icons/scan-line.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/scan-line.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 470,
+      "sha256": "899ff6d8f8ea3eb9848fc5fc9878c20a9a97df4a613502118297b5f0538d9d56"
+    },
+    {
+      "path": "apps/studio/public/icons/box.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/box.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 475,
+      "sha256": "004bc12137b2124075fbad574618f92d312b398dec84b73d4bf497a7cec74656"
+    },
+    {
+      "path": "apps/studio/public/icons/leaf.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/leaf.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 487,
+      "sha256": "7f94c5ced89757867bccc02190a73fd94a63e4f3477549a1fb617c9282c3cab3"
+    },
+    {
+      "path": "apps/studio/public/icons/sailboat.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/sailboat.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 491,
+      "sha256": "c2d627439ac96d818f07ac81b9fa6d38579993d06664e4b0414a4564dbe0d654"
+    },
+    {
+      "path": "apps/studio/public/icons/upload.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/upload.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 395,
+      "sha256": "cc345545b15946b97881ba8cc43b13774a432ac6dc25b885461b8dc06d15689a"
+    },
+    {
+      "path": "apps/studio/public/icons/download.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/download.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 397,
+      "sha256": "ffb4b092b2efa7e559ea48a0ca097a7e7784697cb74655ddc07694f185656d52"
+    },
+    {
+      "path": "apps/studio/public/icons/save.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/save.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 492,
+      "sha256": "1775a5fe38ab71266dbad3c4b78a34383daea9f572270761a9e946a9840a3853"
+    },
+    {
+      "path": "apps/studio/public/icons/gift.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/gift.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 501,
+      "sha256": "b6352458bc1f703400a7502684fdb56b65d198717092e53799a2f94fb69da454"
+    },
+    {
+      "path": "apps/studio/public/icons/check.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/check.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 315,
+      "sha256": "f67152c462edce2d844111dff32d290136c30c7e8b7ce5d3db3b5edea9105734"
+    },
+    {
+      "path": "apps/studio/public/icons/chevron-down.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/chevron-down.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 319,
+      "sha256": "f389fda11103ddf12ee8407de348bb323e9c1b7a8d156ab5e5fe32196d597e44"
+    },
+    {
+      "path": "apps/studio/public/icons/arrow-up-right.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/arrow-up-right.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 345,
+      "sha256": "e8a25cf0bb18ec88b751a395f52d6a86d75b7222dc2080e6f2bcb18daf42e7a0"
+    },
+    {
+      "path": "apps/studio/public/icons/sun.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/sun.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 559,
+      "sha256": "8f83c5e2e767337b31345c031466580e6d6100a70216538b18cf3d23696d9e16"
+    },
+    {
+      "path": "apps/studio/public/icons/moon.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/moon.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 409,
+      "sha256": "89be26d3ac24267c37c141268488c49ee43b1449bfb14a02213e1142d653c13e"
+    },
+    {
+      "path": "apps/studio/public/icons/mouse-pointer-2.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/mouse-pointer-2.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 416,
+      "sha256": "f67ce2e3ecc9913f2c2f93ff77b660016239b03c68c5cf97b8d38749c4cffe4a"
+    },
+    {
+      "path": "apps/studio/public/icons/undo-2.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/undo-2.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 386,
+      "sha256": "668fde31772144210811a6c861e7db4df1dacac9cebee19de71824813c47d9eb"
+    },
+    {
+      "path": "apps/studio/public/icons/link-2.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/link-2.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 407,
+      "sha256": "2856d6baed8888de74e199b7352d55a22df2b4c11e1eb74c48ffdec848321488"
+    },
+    {
+      "path": "apps/studio/public/icons/unlink.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/unlink.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 528,
+      "sha256": "f4919910cb82a8eea17d8ebac579d4a96449c522db33a80644c7a4609a6b1b85"
+    },
+    {
+      "path": "apps/studio/public/icons/play.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/play.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 381,
+      "sha256": "b89acca0c94f1571b3a50d2f2b897b5482767d4e92448bfb255c6cc9d65fe773"
+    },
+    {
+      "path": "apps/studio/public/icons/pause.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/pause.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 389,
+      "sha256": "ee779392cd794a37090128bb4ae38d36ba96f17f88648efe2b0f0ccfb0781320"
+    },
+    {
+      "path": "apps/studio/public/icons/rotate-ccw.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/rotate-ccw.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 378,
+      "sha256": "d5c821d1d30af86ce7a149d0812b3afe5fa011e23d8c4035fc3f99630268ce8d"
+    },
+    {
+      "path": "apps/studio/public/icons/sliders-horizontal.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/sliders-horizontal.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 511,
+      "sha256": "cd4c0f126a8a56cc8c6cc93940fb2b7b286aab5048ed79da52dd9a52c886ecd7"
+    },
+    {
+      "path": "apps/studio/public/icons/layers.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/layers.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 587,
+      "sha256": "f4de479ba43cecb6b0eb25a52371a97f1d6093cbe643b9ae8cb4768d5c63a0fa"
+    },
+    {
+      "path": "apps/studio/public/icons/plus.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/plus.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 331,
+      "sha256": "041f0c39e34c623123f9ac2b5a15a835f05b41bc6194485da59bcf465bccc1f3"
+    },
+    {
+      "path": "apps/studio/public/icons/trash-2.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/trash-2.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 467,
+      "sha256": "078d6fb539a2cc0491438e13563bc83e27a778c52c4130832510535f8d73f940"
+    },
+    {
+      "path": "apps/studio/public/icons/copy.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/copy.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 414,
+      "sha256": "58c7a53641227670aa42e6fd9f64cf39791ef7f787c5583482bae8c96ae17c9e"
+    },
+    {
+      "path": "apps/studio/public/icons/eye.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/eye.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 434,
+      "sha256": "8f7418c3678d04b27a480cf50e1f5d07ca78cb8bdfc2e73c8f58bab02468d865"
+    },
+    {
+      "path": "apps/studio/public/icons/focus.svg",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/icons/focus.svg",
+      "license": "Lucide 1.96.0; ISC and retained Feather MIT notices",
+      "bytes": 477,
+      "sha256": "c94d5456c5d04bcce9e9cf6dc3c66cff1dcba33b4005f486766d283a2d24a313"
+    },
+    {
+      "path": "apps/studio/public/licenses/Lucide.txt",
+      "source": "https://cdn.jsdelivr.net/npm/lucide-static@1.96.0/LICENSE",
+      "license": "ISC and Feather MIT notices",
+      "bytes": 3208,
+      "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+    },
+    {
+      "path": "apps/studio/public/fonts/cormorant-garamond-latin-600-normal.woff2",
+      "source": "https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@6.0.0/files/cormorant-garamond-latin-600-normal.woff2",
+      "license": "SIL OFL-1.1",
+      "bytes": 22004,
+      "sha256": "3065ddd1f0f1efb670bd70b4feb7a8fbd3355cf3daa0f1b7797060a20bfa2c94"
+    },
+    {
+      "path": "apps/studio/public/fonts/cormorant-garamond-latin-400-italic.woff2",
+      "source": "https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@6.0.0/files/cormorant-garamond-latin-400-italic.woff2",
+      "license": "SIL OFL-1.1",
+      "bytes": 22336,
+      "sha256": "cf500643c0a313e7137fbbb026c111745d6c4d03bccc4bf95599ec86fc907aa0"
+    },
+    {
+      "path": "apps/studio/public/licenses/Cormorant-Garamond-OFL.txt",
+      "source": "https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@6.0.0/LICENSE",
+      "license": "SIL OFL-1.1",
+      "bytes": 4387,
+      "sha256": "60700d351cac4650c51f3f9db318d2a420f8b45052dba2715eb5fec41f0f6956"
+    },
+    {
+      "path": "resources/samples/avocado/Avocado.glb",
+      "source": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Avocado/glTF-Binary/Avocado.glb",
+      "license": "CC0-1.0; Microsoft 2017; hand-painted sample, not a scan",
+      "bytes": 8110040,
+      "sha256": "ccc9c3ce56423720b09399c2351537207cd5a65f859f9e6e2f30922762f3abd4"
+    },
+    {
+      "path": "resources/samples/avocado/metadata.json",
+      "source": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Avocado/metadata.json",
+      "license": "CC0-1.0 provenance",
+      "bytes": 629,
+      "sha256": "fe72b92d850c2a8ed94c78e77d8bf40c655a695d8e59e3b3a68f0acdcf2f065c"
+    },
+    {
+      "path": "resources/licenses/CC0-1.0.txt",
+      "source": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/CC0-1.0.txt",
+      "license": "CC0-1.0 text",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    }
+  ]
+}

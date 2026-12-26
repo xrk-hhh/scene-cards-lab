@@ -1,0 +1,57 @@
+{
+  "installed": [
+    {
+      "name": "frontend-design",
+      "source": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+      "skill_sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+      "local_references": [],
+      "files": 2
+    },
+    {
+      "name": "web-design-guidelines",
+      "source": "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines",
+      "skill_sha256": "360b1240acfffa95e76373db9f837a1f28aba8f6d4c361e3d588be0eaefaa070",
+      "local_references": [
+        {
+          "path": "references/command.md",
+          "exists": true
+        },
+        {
+          "path": "references/command.md",
+          "exists": true
+        },
+        {
+          "path": "references/command.md",
+          "exists": true
+        }
+      ],
+      "files": 2
+    },
+    {
+      "name": "verification-before-completion",
+      "source": "https://github.com/obra/superpowers/tree/main/skills/verification-before-completion",
+      "skill_sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+      "local_references": [],
+      "files": 1
+    },
+    {
+      "name": "frontend-ui-engineering",
+      "source": "https://github.com/addyosmani/agent-skills/tree/main/skills/frontend-ui-engineering",
+      "skill_sha256": "10ba3c1d75c9decbdfa08279ba9fee6e0262750475411b0b8130e84e6f7d4736",
+      "local_references": [],
+      "files": 2
+    },
+    {
+      "name": "accessibility-engineering",
+      "source": "https://github.com/addyosmani/agent-skills/tree/main/skills/accessibility-engineering",
+      "skill_sha256": "75890ff5b6ec110606d023905a2905294b5fd87de60ae7b5f675099ee24dcebe",
+      "local_references": [
+        {
+          "path": "scripts/audit-a11y.sh",
+          "exists": true
+        }
+      ],
+      "files": 3
+    }
+  ]
+}

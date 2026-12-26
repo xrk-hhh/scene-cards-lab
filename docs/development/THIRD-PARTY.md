@@ -10,6 +10,9 @@ title: "第三方代码与素材"
 | Rapier JS compat | 0.19.3 | Apache-2.0 | npm lock；`/licenses/Apache-2.0.txt` |
 | MindAR | 1.2.5 | MIT | `apps/studio/vendor/mindar/`，保留原分发与 LICENSE，manifest 含 SHA-256 |
 | Vite | 6.4.5 | MIT 与其依赖通知 | 开发构建依赖，npm 包 LICENSE.md 含依赖说明 |
+| Lucide Static | 1.96.0 | ISC 与部分 Feather MIT | 选用 30 个本地 SVG，完整通知在 `/licenses/Lucide.txt` |
+| Cormorant Garamond | Fontsource 6.0.0 | SIL OFL-1.1 | 两个本地 WOFF2，许可在 `/licenses/Cormorant-Garamond-OFL.txt` |
+| Avocado 示例 | Microsoft / Khronos Sample Assets | CC0-1.0 | `resources/samples/avocado`，保留 metadata；手绘纹理样例，不是本项目扫描 |
 
 MindAR 的官方分发包含 TensorFlow.js 等传递代码，自带许可证注释未修改。该框架分发的来源是 `https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/`；manifest 为固定版本原文哈希，不是我们重新打包后的产物哈希。TensorFlow.js 与 mathjs 等 Apache-2.0 通知见官方分发源头及保留的注释，Apache-2.0 全文随应用提供。本轮检查的是直接组件及所保留分发的许可，不宣称已完成所有传递依赖、服务条款和后续商用发布的法律审计。
 

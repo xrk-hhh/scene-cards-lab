@@ -13,6 +13,8 @@ title: "文档总索引"
 | 产品 | [阶段计划](product/PLAN.md) | 目标效果、范围、阶段验收与下一轮顺序 |
 | 产品 | [可行性评估](product/FEASIBILITY.md) | 开发前的技术论证及限制，带阶段说明 |
 | 研究 | [调研与复用](research/REUSE.md) | GitHub、论文、官方资料、选型与自行实现理由 |
+| 研究 | [技能与视觉资源](research/RESOURCES.md) | 前端设计/工程技能、图标字体、模型样例及来源许可 |
+| 产品 | [视觉与交互设计](product/VISUAL-DESIGN.md) | 视觉方向、设计约束与回归验收矩阵 |
 | 开发 | [运行指南](development/RUN.md) | 安装、使用、打印、AR 与模型输入 |
 | 开发 | [数据协议](development/DATA.md) | 场景包 v1、参考系和保存语义 |
 | 开发 | [验证记录](development/VALIDATION.md) | 真实检查结果、警告和未验收项 |
