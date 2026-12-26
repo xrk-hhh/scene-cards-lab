@@ -1,6 +1,8 @@
 # 计科项目灵感库
 
-[第九轮发散](ROUND9.md) · [保留的光绘方案](ROUND8.md#s2) · [第七轮存档](ROUND7.md) · [第六轮选题](ROUND6.md) · [第五轮选题](README.md#round5) · [筛选标准与取舍](ROUND5.md#criteria) · [第四轮存档](ROUND4.md) · [第三轮剩余三项](ROUND3.md) · [前两轮七项对比](README.md#shortlist) · 首轮 40 张选题卡存档
+[第十轮发散](ROUND10.md) · [保留的明信片与纸上动画](ROUND9.md) · [保留的光绘](ROUND8.md#s2) · [第七轮存档](ROUND7.md) · [第六轮选题](ROUND6.md) · [第五轮选题](README.md#round5) · [筛选标准与取舍](ROUND5.md#criteria) · [第四轮存档](ROUND4.md) · [第三轮剩余三项](ROUND3.md) · [前两轮七项对比](README.md#shortlist) · 首轮 40 张选题卡存档
+
+**第九轮反馈**　用户保留 T2 会动的明信片；T4 纸上小动画仅次级保留。T1 时间拼贴因太简单、T3 因投影仪要求已明确撤下，不再推荐。
 
 **第八轮反馈**　用户保留 S2 光绘，明确撤下 S1 摄像头格斗、S3 视差小世界；这两项不再推荐。第七轮 R1 编织图已因上手门槛退出主推。
 
