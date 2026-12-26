@@ -14,6 +14,46 @@ import {
 import { PoseGuard } from '../apps/studio/src/tracking.js';
 import { initializePhysics, CardPhysics } from '../apps/studio/src/physics.js';
 
+test('legacy v1 packages receive compatible presentation defaults without mutating input', () => {
+  const scene = createScene();
+  delete scene.presentation;
+  const restored = parsePackage(JSON.stringify(scene));
+  assert.equal(restored.presentation.mood, 'day');
+  assert.deepEqual(restored.presentation.gift, {
+    to: '',
+    from: '',
+    message: '',
+  });
+  assert.equal(scene.presentation, undefined);
+});
+
+test('gift message and visual mood survive a total-card package independently of its draft', () => {
+  const scene = createScene();
+  scene.presentation = {
+    mood: 'dusk',
+    gift: { to: '小林', from: '阿青', message: '把这阵晚风送给你。' },
+  };
+  const snapshot = packScene(scene, true);
+  const restored = parsePackage(JSON.stringify(snapshot));
+  scene.presentation.gift.message = '修改后的草稿';
+  assert.equal(restored.presentation.mood, 'dusk');
+  assert.equal(restored.presentation.gift.message, '把这阵晚风送给你。');
+  assert.equal(restored.provenance.mode, 'combined');
+});
+
+test('presentation rejects unsupported moods and oversized or non-text greetings', () => {
+  for (const change of [
+    (s) => (s.presentation.mood = 'unknown'),
+    (s) => (s.presentation.gift.to = 'a'.repeat(41)),
+    (s) => (s.presentation.gift.message = 'a'.repeat(241)),
+    (s) => (s.presentation.gift.from = {}),
+  ]) {
+    const scene = createScene();
+    change(scene);
+    assert.throws(() => validateScene(scene));
+  }
+});
+
 test('relative pose cancels common camera transform and converts marker Y to world Z', () => {
   const camera = new Matrix4().makeRotationY(0.6).setPosition(2, 3, 4);
   const marker = new Matrix4().makeTranslation(2, 0.5, 0.1);

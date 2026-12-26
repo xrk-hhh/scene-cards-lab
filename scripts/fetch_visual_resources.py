@@ -24,7 +24,7 @@ TASKS = [
     ('https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@6.0.0/files/cormorant-garamond-latin-600-normal.woff2', PUBLIC / 'fonts/cormorant-garamond-latin-600-normal.woff2', 'SIL OFL-1.1'),
     ('https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@6.0.0/files/cormorant-garamond-latin-400-italic.woff2', PUBLIC / 'fonts/cormorant-garamond-latin-400-italic.woff2', 'SIL OFL-1.1'),
     ('https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@6.0.0/LICENSE', PUBLIC / 'licenses/Cormorant-Garamond-OFL.txt', 'SIL OFL-1.1'),
-    ('https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Avocado/glTF-Binary/Avocado.glb', ROOT / 'resources/samples/avocado/Avocado.glb', 'CC0-1.0; Microsoft 2017; hand-painted sample, not a scan'),
+    ('https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Avocado/glTF-Binary/Avocado.glb', PUBLIC / 'samples/avocado/Avocado.glb', 'CC0-1.0; Microsoft 2017; hand-painted sample, not a scan'),
     ('https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Avocado/metadata.json', ROOT / 'resources/samples/avocado/metadata.json', 'CC0-1.0 provenance'),
     ('https://raw.githubusercontent.com/spdx/license-list-data/main/text/CC0-1.0.txt', ROOT / 'resources/licenses/CC0-1.0.txt', 'CC0-1.0 text'),
 ]
@@ -61,7 +61,7 @@ if __name__ == '__main__':
         records = list(pool.map(download, TASKS))
     dest = ROOT / 'resources/visual-manifest.json'
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(json.dumps({'resources': records}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    dest.write_text(json.dumps({'resources': records}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     failures = [item for item in records if 'error' in item]
     print(json.dumps({'downloaded': len(records) - len(failures), 'total_bytes': sum(item.get('bytes', 0) for item in records), 'failures': failures}, ensure_ascii=True, indent=2))
     raise SystemExit(bool(failures))

@@ -1,6 +1,7 @@
 import './style.css';
 import * as T from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import {
   createScene,
   clone,
@@ -14,9 +15,17 @@ import {
   MAX_PACKAGE_BYTES,
 } from './model.js';
 import { initializePhysics, CardPhysics } from './physics.js';
-import { CardWorld, loadAssets, addLighting } from './world.js';
+import {
+  CardWorld,
+  loadAssets,
+  addLighting,
+  setLightingMood,
+  disposeAssets,
+} from './world.js';
 import { PoseGuard } from './tracking.js';
 import { readScene, writeScene } from './storage.js';
+import { createEditor } from './editor.js';
+import { createPresentation } from './presentation.js';
 
 const $ = (id) => document.getElementById(id);
 let scene = createScene(),
@@ -33,7 +42,15 @@ let elapsedFrames = [],
   toastTimer,
   latestTracking = '模拟',
   assets = new Map();
+let editor,
+  presentation,
+  removedItem,
+  dirty = false;
 const viewport = $('viewport');
+function markDirty() {
+  dirty = true;
+  $('save-status').textContent = '有未保存修改';
+}
 function toast(message) {
   $('toast').textContent = message;
   $('toast').classList.add('visible');
@@ -53,11 +70,13 @@ function editable() {
   $('play').textContent = '释放小球';
 }
 function rebuild() {
+  editor?.detach();
   world.rebuild(scene, assets);
   physics.reset(scene);
   world.updateBall(physics.position);
   poseDirty = false;
-  $('save-status').textContent = '有未保存修改';
+  markDirty();
+  editor?.refresh(selected);
 }
 function sync() {
   $('scene-title').value = scene.title;
@@ -82,12 +101,37 @@ function sync() {
   if (!scene.instances.some((item) => item.id === selected))
     selected = scene.instances[0]?.id;
   $('object-select').value = selected || '';
+  renderLayers();
   syncObject();
   $('source-mode').textContent =
     scene.provenance.mode === 'combined'
       ? '总卡 C · 切回 A + B'
       : '来源卡 A + B';
   updateStatus();
+  presentation?.refresh();
+}
+function renderLayers() {
+  const buttons = scene.instances.map((item) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'layer-button';
+    button.dataset.instanceId = item.id;
+    button.setAttribute('aria-pressed', String(item.id === selected));
+    const card = document.createElement('span');
+    card.className = 'layer-card';
+    card.textContent = item.parent;
+    const name = document.createElement('span');
+    name.textContent = item.name;
+    button.append(card, name);
+    button.onclick = () => {
+      selected = item.id;
+      syncObject();
+      presentation?.setPanel('inspector');
+    };
+    return button;
+  });
+  $('layers-list').replaceChildren(...buttons);
+  $('layer-count').textContent = String(buttons.length);
 }
 function syncObject() {
   const item = scene.instances.find((item) => item.id === selected);
@@ -96,12 +140,23 @@ function syncObject() {
     'object-color',
     'object-x',
     'object-z',
+    'object-y',
     'object-yaw',
     'object-scale',
     'duplicate',
     'remove',
   ])
     $(id).disabled = !item;
+  $('selected-name').textContent = item?.name || '还没有物件';
+  $('selection-instruction').textContent = item
+    ? '已选中，可直接操作或调整参数'
+    : '从物件库添加，或导入自己的模型';
+  document.querySelectorAll('.layer-button').forEach((button) => {
+    const active = button.dataset.instanceId === selected;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  editor?.refresh(selected);
   if (!item) return;
   $('object-parent').value = item.parent;
   $('object-color').value = item.color;
@@ -113,6 +168,8 @@ function syncObject() {
     : '修改物件颜色';
   $('object-x').value = item.position[0] * 100;
   $('object-z').value = item.position[2] * 100;
+  $('object-y').value = item.position[1] * 100;
+  $('object-y-value').textContent = `${(item.position[1] * 100).toFixed(1)} cm`;
   $('object-yaw').value = (item.yaw * 180) / Math.PI;
   $('object-scale').value = item.scale;
   for (const axis of ['x', 'z'])
@@ -149,16 +206,50 @@ function updateStatus() {
   for (const id of ['card-x', 'card-z', 'card-yaw', 'align'])
     $(id).disabled = locked;
   $('occlusion').disabled = !!ar || scene.provenance.mode === 'combined';
+  editor?.updateLock();
 }
 async function adopt(candidate) {
   const checked = validateScene(candidate);
-  const loaded = await loadAssets(checked); // Parse all assets before replacing the current draft.
+  const reusable =
+    checked.assets.length === assets.size &&
+    checked.assets.every((asset) =>
+      scene.assets.some(
+        (current) =>
+          current.id === asset.id && current.dataUrl === asset.dataUrl,
+      ),
+    );
+  const loaded = reusable ? assets : await loadAssets(checked); // Parse all assets before replacing the current draft.
+  const previousAssets = assets;
   editable();
+  removedItem = null;
+  $('undo-remove').disabled = true;
   scene = checked;
   assets = loaded;
   selected = scene.instances[0]?.id;
   rebuild();
   sync();
+  if (previousAssets !== assets) disposeAssets(previousAssets);
+}
+function initialPosition(card) {
+  const neighbors = scene.instances.filter((item) => item.parent === card);
+  const candidates = [
+    [0.055, 0.028],
+    [-0.055, 0.028],
+    [0.055, -0.03],
+    [-0.055, -0.03],
+    [0, 0.028],
+    [0, -0.03],
+  ];
+  // Spread new objects across the card. This is a starting position, not collision packing.
+  const clearance = ([x, z]) =>
+    Math.min(
+      ...neighbors.map((item) =>
+        Math.hypot(x - item.position[0], z - item.position[2]),
+      ),
+    );
+  candidates.sort((a, b) => clearance(b) - clearance(a));
+  const [x, z] = candidates[0];
+  return [x, (card === 'A' ? 0.032 - x * Math.tan(0.12) : 0.022) + 0.001, z];
 }
 function addObject(assetId) {
   if (scene.instances.length >= 32) return toast('当前场景最多放置 32 个物件');
@@ -169,7 +260,7 @@ function addObject(assetId) {
     name:
       { house: '小屋', tree: '松树', boat: '小船' }[assetId] || '导入的实物',
     parent: activeCard,
-    position: [0, 0.03, -0.025],
+    position: initialPosition(activeCard),
     yaw: 0,
     scale: 1,
     color: assetId === 'tree' ? '#638a69' : '#ceaa7f',
@@ -199,23 +290,28 @@ async function boot() {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.25;
+  renderer.toneMappingExposure = 1.05;
   viewport.prepend(renderer.domElement);
   const desktopScene = new T.Scene();
   desktopScene.add(world.root);
-  addLighting(desktopScene);
+  const lighting = addLighting(desktopScene);
+  const pmrem = new T.PMREMGenerator(renderer);
+  const environment = new RoomEnvironment(renderer);
+  desktopScene.environment = pmrem.fromScene(environment, 0.03).texture;
+  environment.dispose();
+  pmrem.dispose();
   const ground = new T.Mesh(
     new T.PlaneGeometry(3, 3),
-    new T.ShadowMaterial({ opacity: 0.12 }),
+    new T.ShadowMaterial({ opacity: 0.16 }),
   );
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -0.009;
   ground.receiveShadow = true;
   desktopScene.add(ground);
-  const grid = new T.GridHelper(2, 50, '#c1cbb5', '#d9dfd0');
+  const grid = new T.GridHelper(2, 50, '#bbcbb4', '#c6d5bd');
   grid.position.y = -0.0088;
   grid.material.transparent = true;
-  grid.material.opacity = 0.32;
+  grid.material.opacity = 0.14;
   desktopScene.add(grid);
   const camera = new T.PerspectiveCamera(37, 1, 0.001, 10);
   const controls = new OrbitControls(camera, renderer.domElement);
@@ -224,24 +320,71 @@ async function boot() {
   controls.maxDistance = 1.4;
   controls.maxPolarAngle = Math.PI * 0.47;
   const resetView = () => {
-    camera.position.set(0.48, 0.43, 0.62);
-    controls.target.set(0.12, 0.012, 0);
+    const compact = viewport.clientWidth < 500;
+    camera.position.set(
+      compact ? 0.6 : 0.47,
+      compact ? 0.6 : 0.43,
+      compact ? 0.94 : 0.66,
+    );
+    controls.target.set(0.13, 0.018, 0);
     controls.update();
   };
   resetView();
+  let compactView = viewport.clientWidth < 500;
   $('reset-view').onclick = resetView;
   new ResizeObserver(() => {
-    renderer.setSize(viewport.clientWidth, viewport.clientHeight);
-    camera.aspect = viewport.clientWidth / viewport.clientHeight;
+    const width = viewport.clientWidth,
+      height = viewport.clientHeight;
+    if (!width || !height) return;
+    renderer.setSize(width, height);
+    camera.aspect = width / height;
     camera.updateProjectionMatrix();
+    if (compactView !== width < 500) {
+      compactView = width < 500;
+      resetView();
+    }
   }).observe(viewport);
   physics = new CardPhysics(scene);
+  editor = createEditor({
+    camera,
+    renderer,
+    scene: desktopScene,
+    world,
+    orbit: controls,
+    getScene: () => scene,
+    isLocked: () => !!ar || arBusy || running,
+    onSelect: (id) => {
+      selected = id;
+      syncObject();
+    },
+    onTransform: (id, transform) => {
+      const item = scene.instances.find((value) => value.id === id);
+      if (!item) return;
+      Object.assign(item, transform);
+      poseDirty = true;
+      markDirty();
+      syncObject();
+    },
+  });
+  presentation = createPresentation({
+    getScene: () => scene,
+    toast,
+    onMood: (mood) => {
+      world.setMood(mood);
+      setLightingMood(lighting, mood);
+      grid.material.opacity = mood === 'dusk' ? 0.03 : 0.1;
+      ar?.setMood(mood);
+    },
+    onChange: markDirty,
+    onExport: exportTotalCard,
+  });
   rebuild();
   sync();
   try {
     const draft = await readScene('draft');
     if (draft) {
       await adopt(draft);
+      dirty = false;
       $('save-status').textContent = '已恢复本地草稿';
     }
   } catch (error) {
@@ -264,7 +407,7 @@ async function boot() {
   $('scene-title').onchange = () => {
     scene.title = $('scene-title').value.trim() || '我的小世界';
     $('title-label').textContent = scene.title;
-    $('save-status').textContent = '有未保存修改';
+    markDirty();
   };
   for (const id of ['card-x', 'card-z', 'card-yaw'])
     $(id).oninput = () => {
@@ -299,6 +442,7 @@ async function boot() {
     'object-color',
     'object-x',
     'object-z',
+    'object-y',
     'object-yaw',
     'object-scale',
   ])
@@ -310,9 +454,15 @@ async function boot() {
       item.color = $('object-color').value;
       item.position[0] = Number($('object-x').value) / 100;
       item.position[2] = Number($('object-z').value) / 100;
+      item.position[1] = Number($('object-y').value) / 100;
       item.yaw = (Number($('object-yaw').value) * Math.PI) / 180;
       item.scale = Number($('object-scale').value);
-      rebuild();
+      if (id === 'object-parent' || id === 'object-color') rebuild();
+      else {
+        world.updateInstance(item);
+        poseDirty = true;
+        markDirty();
+      }
       syncObject();
     };
   $('duplicate').onclick = () => {
@@ -329,10 +479,28 @@ async function boot() {
     sync();
   };
   $('remove').onclick = () => {
+    const item = scene.instances.find((value) => value.id === selected);
+    if (!item) return;
+    removedItem = clone(item);
+    $('undo-remove').disabled = false;
     editable();
     scene.instances = scene.instances.filter((item) => item.id !== selected);
     rebuild();
     sync();
+    toast('物件已移除，可用右上角按钮撤销');
+  };
+  $('undo-remove').onclick = () => {
+    if (!removedItem) return;
+    if (scene.instances.length >= 32)
+      return toast('物件数量已达上限，请先腾出一个位置');
+    editable();
+    scene.instances.push(removedItem);
+    selected = removedItem.id;
+    removedItem = null;
+    $('undo-remove').disabled = true;
+    rebuild();
+    sync();
+    toast('已恢复移除的物件');
   };
   $('play').onclick = () => {
     if (running) editable();
@@ -355,26 +523,25 @@ async function boot() {
   $('save').onclick = async () => {
     try {
       await writeScene('draft', validateScene(scene));
+      dirty = false;
       $('save-status').textContent = '草稿已保存';
       toast('已保存到此浏览器');
     } catch (error) {
       toast(error.message);
     }
   };
-  $('publish').onclick = async () => {
-    try {
-      const snapshot = packScene(scene, true);
-      const text = JSON.stringify(snapshot, null, 2);
-      if (new TextEncoder().encode(text).length > MAX_PACKAGE_BYTES)
-        throw new Error('内容包超过 24 MiB，请减少导入模型');
-      await writeScene('published', snapshot);
-      await adopt(snapshot);
-      download(text, `scene-card-C-v${snapshot.revision}.json`);
-      toast('总卡 C 快照已导出。把内容包和打印卡一起送给对方。');
-    } catch (error) {
-      toast(error.message);
-    }
-  };
+  async function exportTotalCard() {
+    const snapshot = packScene(scene, true);
+    const text = JSON.stringify(snapshot, null, 2);
+    if (new TextEncoder().encode(text).length > MAX_PACKAGE_BYTES)
+      throw new Error('内容包超过 24 MiB，请减少导入模型');
+    await writeScene('published', snapshot);
+    await adopt(snapshot);
+    download(text, `scene-card-C-v${snapshot.revision}.json`);
+    dirty = false;
+    $('save-status').textContent = '总卡快照已保存';
+    toast('总卡 C 内容包已导出。将内容包和打印卡一起送给对方。');
+  }
   $('restore').onclick = async () => {
     try {
       const snapshot = await readScene('published');
@@ -399,43 +566,66 @@ async function boot() {
       if (file.size > MAX_PACKAGE_BYTES) throw new Error('内容包超过 24 MiB');
       await adopt(parsePackage(await file.text()));
       toast('内容包已打开；可另存为自己的草稿');
+      if (Object.values(scene.presentation.gift).some(Boolean))
+        presentation.openReceived();
     });
   $('import-glb').onclick = () => $('glb-file').click();
-  $('glb-file').onchange = () =>
-    onFile($('glb-file'), async (file) => {
-      if (file.size > MAX_GLB_BYTES)
-        throw new Error('GLB 上限 8 MiB，请先减面或压缩贴图');
-      if (scene.assets.length >= 8 || scene.instances.length >= 32)
-        throw new Error('已达资产或物件数量上限');
-      validateGLB(new Uint8Array(await file.arrayBuffer()));
-      const url = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-      const dataUrl = 'data:model/gltf-binary;base64,' + url.split(',')[1];
-      const asset = { id: uid(), name: file.name.slice(0, 120), dataUrl };
-      const candidate = clone(scene);
-      candidate.assets.push(asset);
-      candidate.instances.push({
-        id: uid(),
-        assetId: asset.id,
-        name: file.name.slice(0, 80),
-        parent: activeCard,
-        position: [0, 0.03, -0.025],
-        yaw: 0,
-        scale: 1,
-        color: '#a7b58b',
-      });
-      await adopt(candidate);
-      selected = scene.instances.at(-1).id;
-      sync();
-      toast('模型已导入，最高尺寸归一化为 6 cm；碰撞使用简化代理');
+  async function importModel(file) {
+    if (file.size > MAX_GLB_BYTES)
+      throw new Error('GLB 上限 8 MiB，请先减面或压缩贴图');
+    if (scene.assets.length >= 8 || scene.instances.length >= 32)
+      throw new Error('已达资产或物件数量上限');
+    validateGLB(new Uint8Array(await file.arrayBuffer()));
+    const url = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
     });
+    const dataUrl = 'data:model/gltf-binary;base64,' + url.split(',')[1];
+    const asset = { id: uid(), name: file.name.slice(0, 120), dataUrl };
+    const candidate = clone(scene);
+    candidate.assets.push(asset);
+    candidate.instances.push({
+      id: uid(),
+      assetId: asset.id,
+      name: file.name.slice(0, 80),
+      parent: activeCard,
+      position: initialPosition(activeCard),
+      yaw: 0,
+      scale: 1,
+      color: '#a7b58b',
+    });
+    await adopt(candidate);
+    selected = scene.instances.at(-1).id;
+    sync();
+    toast('模型已导入，最大边归一化为 6 cm；可编辑位置与尺寸');
+  }
+  $('glb-file').onchange = () => onFile($('glb-file'), importModel);
+  $('sample-model').onclick = async () => {
+    const button = $('sample-model');
+    button.disabled = true;
+    button.setAttribute('aria-busy', 'true');
+    try {
+      const response = await fetch('/samples/avocado/Avocado.glb');
+      if (!response.ok) throw new Error('示例文件读取失败，请检查本地资源');
+      await importModel(
+        new File([await response.blob()], 'Avocado（公开样例）.glb', {
+          type: 'model/gltf-binary',
+        }),
+      );
+      toast('已载入 Microsoft CC0 手绘模型样例，不是本项目实拍扫描');
+    } catch (error) {
+      toast(error.message);
+    } finally {
+      button.disabled = false;
+      button.removeAttribute('aria-busy');
+    }
+  };
   $('ar').onclick = async () => {
     if (ar || arBusy) return;
     arBusy = true;
+    editor.detach();
     $('ar').disabled = true;
     editable();
     try {
@@ -472,6 +662,12 @@ async function boot() {
     latestTracking = '模拟';
     sync();
   };
+  addEventListener('beforeunload', (event) => {
+    if (dirty) {
+      event.preventDefault();
+      event.returnValue = '';
+    }
+  });
   const simulatedGuard = new PoseGuard();
   let previous = performance.now(),
     lastUI = 0;
@@ -502,7 +698,7 @@ async function boot() {
           };
           if (!connectionInfo(scene).eligible) scene.interaction.bridge = false;
           if (now - lastUI > 90) {
-            world.rebuild(scene, assets);
+            world.updatePoses(scene);
             poseDirty = true;
           }
         }
@@ -522,8 +718,9 @@ async function boot() {
         editable();
       }
     }
+    world.animate(now / 1000, presentation.reducedMotion);
     if (ar) ar.render();
-    else {
+    else if (viewport.clientWidth && viewport.clientHeight) {
       controls.update();
       renderer.render(desktopScene, camera);
     }
@@ -552,6 +749,9 @@ async function boot() {
       elapsed: physics.elapsed,
       crossed: physics.crossed,
       ar: !!ar,
+      selectedId: selected,
+      editorMode: editor.mode,
+      reducedMotion: presentation.reducedMotion,
     }),
   };
 }

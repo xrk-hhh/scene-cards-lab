@@ -5,6 +5,10 @@ export const MAX_PACKAGE_BYTES = 24 * 1024 * 1024;
 export const MAX_GLB_BYTES = 8 * 1024 * 1024;
 export const clone = (value) => structuredClone(value);
 export const uid = () => crypto.randomUUID();
+export const defaultPresentation = () => ({
+  mood: 'day',
+  gift: { to: '', from: '', message: '' },
+});
 
 export function createScene() {
   return {
@@ -12,6 +16,7 @@ export function createScene() {
     id: uid(),
     title: '把一座小岛送给你',
     revision: 1,
+    presentation: defaultPresentation(),
     cards: {
       A: { position: [0, 0, 0], yaw: 0 },
       B: { position: [0.29, 0, 0.025], yaw: 0 },
@@ -171,7 +176,23 @@ export function validateScene(input) {
   );
   if (input.interaction.bridge)
     ensure(connectionInfo(input).eligible, '保存的连接不满足距离与朝向约束');
-  return clone(input);
+  if (input.presentation !== undefined) {
+    ensure(['day', 'dusk'].includes(input.presentation?.mood), '场景氛围无效');
+    const gift = input.presentation.gift;
+    for (const [key, limit] of [
+      ['to', 40],
+      ['from', 40],
+      ['message', 240],
+    ]) {
+      ensure(
+        typeof gift?.[key] === 'string' && gift[key].length <= limit,
+        '寄语内容或长度无效',
+      );
+    }
+  }
+  const result = clone(input);
+  result.presentation ??= defaultPresentation();
+  return result;
 }
 
 export function decodeGLB(dataUrl) {

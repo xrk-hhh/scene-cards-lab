@@ -1,56 +1,47 @@
 # 当前总目标与验收标准
 
-主任务保持“扫描自己的实物 → 编辑与组合场景 → 两卡同手机 AR 互动 → 总卡保存与赠送”。本轮用户明确授权资料调研、必要下载、计划和初版开发，之后授权自行创建 GitHub 仓库及按需安装、更新开发技能和 MCP。最新用户要求：新增能力先调研 GitHub 等公开实现并复用，遵守开发规范，避免重复造轮子。
+总目标保持“实物模型输入 → 编辑组合 → 双卡同手机 AR/物理互动 → 总卡保存 → 赠送恢复”。用户进一步要求丰富视觉审美、先调研公开实现再开发、自行按需下载安装开发技能与 MCP、Markdown 整合分类。本轮视觉初版与资源工作已实现并验证；真实实物重建、目标手机 AR 和收件人试用尚无证据，不能标记整个目标完成。
 
-当前已交付可运行技术初版。桌面编辑、真实物理、GLB 导入、总卡包导出和独立会话恢复已验证；手机 AR 与真实实物重建尚未验收。不得把模拟当真机结果。目标效果与阶段验收见 docs/product/PLAN.md。
-
-Context7 和 Docs7 均已接通。用户明确同意公开仓库后已改为 public，Docs7 首次部署 succeeded，Context7 初始索引 complete；分类后的刷新受平台最少 10 天限制，已记录，不反复请求。最新追加任务为整合分类 Markdown：已将产品、研究、开发、历史分层，统一入口 docs/README.md，并迁移链接。
+当前验收与计划主文档：docs/product/PLAN.md、VISUAL-DESIGN.md；真实验证集中于 docs/development/VALIDATION.md。文档唯一入口 docs/README.md，历史资料仍在 archive，不创建重复“当前状态”页。
 
 # 已完成改动清单
 
-- apps/studio/：完整 HTML/CSS/JS 工作室、三维预览、物件位置/朝向/缩放/内置颜色、归属卡、复制删除、扫描 GLB 导入；自制几何用于技术验证。
-- src/model.js：版本化场景、GLB 和包校验、参考系转换、连接约束、发布快照；src/storage.js：IndexedDB 草稿/快照分离。
-- src/physics.js：复用 Rapier compat，固定时间步、平台/桥/简单代理和动态小球；src/tracking.js：指数平滑、限速、丢失冻结和恢复驻留基线，不是 One Euro。
-- src/ar.js：复用 MindAR，A/B 相对坐标、12 cm 尺度、A 丢失隐藏暂停、共面限制、运行中显著移动转摆放；总卡 C 忽略 A/B 入口。真机尚未测。
-- public/targets：自制 A/B/C SVG、浏览器实际编译的 scene-cards.mind（1,293,708 字节）。cards.html 打印页与 compile.html 本地图案编译器可用。
-- vendor/mindar：固定 1.2.5 原分发、LICENSE 和 SHA-256 manifest；通过 Vite 与应用共享 Three 依赖，不修改第三方代码。public/vendor/three 为未使用的早期副本，删除被自动审批拒绝后保留并记录，不绕过限制。
-- docs/README.md：唯一文档总索引。docs/product：PLAN 与 FEASIBILITY；docs/research：REUSE；docs/development：RUN、DATA、VALIDATION、THIRD-PARTY、TOOLING、CONTEXT7。
-- docs/archive/ideation：旧总表 INDEX、IDEAS、rounds/ROUND3–11、assets/K7；docs/archive/handoffs：过去交接与重复状态快照，均加归档注记。旧文件编号、分析内容和显式锚点保留，相对链接迁移。根目录只留 README / AGENTS / HANDOFF 及用户原有交接模板。
-- docs/docs.json 与四个 MDX：面向读者的在线文档入口，主要事实仍链接到分类文档，避免重复维护多份当前状态。
-- scripts/：卡图和合成 GLB fixture 生成、vendor 下载、编译目标保存、文档链接检查、可选 Context7 MCP/REST 后备客户端。
-- tests/core.test.js：8 项有意义的核心不变量与真实物理对照；tests/fixtures/pipeline-cube.glb 为自制合成测试几何，不是扫描结果。
-- 固定依赖：Three 0.160.1、Rapier compat 0.19.3、Vite 6.4.5、Prettier 3.10.3；有 lock、格式化配置、忽略规则及二进制/原分发换行保护。
-- GitHub https://github.com/xrk-hhh/scene-cards-lab 已按用户明确答复改为 public 并推送 main。初版提交 1fb678f，Docs7 页面配置提交 9c6e789；最终整理提交号用 git log -1 核对。
-- 官方 openai/skills 的 Playwright skill 已通过 installer download 模式安装；现有 Context7、Firecrawl、agent-browser、UI 技能按需使用。没有覆盖用户已有自定义技能。
+- 技能先调研后下载安装：frontend-design（Anthropic）、web-design-guidelines（Vercel Labs）、frontend-ui-engineering / accessibility-engineering（Addy Osmani）、verification-before-completion（Superpowers）。已读取技能及参考；五份 SKILL 哈希已验证。全局安装，不复制进项目；登记 resources/skills/manifest.json，来源见 docs/research/RESOURCES.md。沿用现有 Context7、Admin、Firecrawl、agent-browser，不装重复 MCP。
+- 37 个固定资源及 SHA-256：30 枚 Lucide 1.96.0 SVG、Cormorant Garamond Fontsource 6.0.0 两个 WOFF2、完整许可、Khronos/Microsoft Avocado GLB 与 metadata/CC0。模型实际文件在 apps/studio/public/samples/avocado/Avocado.glb（8,110,040 bytes），按需加载；不是本项目扫描。下载脚本 scripts/fetch_visual_resources.py，清单 resources/visual-manifest.json。两个自有 manifest 强制 LF，原许可证保留原字节。
+- apps/studio/src/scenery.js：自制纸卡、小屋、树、帆船、围栏、花草、水纹、桥；复用 Three RoundedBoxGeometry。world.js：RoomEnvironment/PMREM 光照、日暮、实例 Map、局部更新、选择环与资产释放；AR 不再每90ms重建全场景。
+- editor.js：官方 TransformControls / Raycaster，选择/平移/旋转/均匀缩放，W/E/R/Escape，gizmo 与 OrbitControls 拖动互斥；运行/AR 锁定，表单保留作为键盘/触控入口。
+- presentation.js：午后/暮色、系统减少动效、手机三区工作区、制作总卡寄语与接收只读弹窗；model.js 的可选 presentation 扩展兼容 v1 旧包，寄语随独立快照往返；tests/core.test.js 增加3项，共11项。
+- main.js：物件高度、层级、移除撤销、未保存提醒、样例模型按钮；初始位置选卡内较空候选，不保证严格无重叠。相机随窄屏断点重置取景，跳过隐藏画布的零尺寸投影和渲染。style.css 加 hidden 强制规则，避免接收弹窗按钮仍显示。
+- index.html / style.css：海盐白、松林绿、海雾色的三栏纸艺工作室，昼夜主题、手机三区。cards.html / cards.js / pages.css：A4 全套/A+B/C选择、图案120×150mm、published寄语在图案外；compile.html / compile.js 同步视觉与真实进度。
+- scripts/print_cards.mjs：可选验证工具，显式连接自有 loopback CDP，对 Page.printToPDF 使用 preferCSSPageSize，生成 output/pdf 的三份 PDF 与尺寸记录。
+- README、RUN、DATA、VALIDATION、THIRD-PARTY、TOOLING、REUSE、RESOURCES、PLAN 及在线 MDX 已同步当前事实。AGENTS.md、HANDOFF.template.md、.gitignore 的用户原有差异不纳入提交。
 
 # 已运行验证与真实结果
 
-- npm run format:check 通过；npm test 8/8；npm run build 在 Vite 6.4.5 下通过；python compileall 脚本检查通过；本地 Markdown 链接检查通过（检查器会报告实时数量）。
-- 物理测试对比同一初始条件：没有桥时小球不能落上 B，有桥时可以；720 个 1/120 秒步骤，实际运行 Rapier。
-- 浏览器实际操作：对齐/连接/释放；遮挡模拟使 ready=false 且物理时间保持不变；草稿刷新恢复；发布后修改再恢复独立快照；GLB 导入后 assets=1、instances=5；独立接收会话导入 JSON 恢复 combined、1 资产、5 实例、bridge=true。
-- 桌面 Chromium 1440x1000、375x812 布局检查，375 宽无横向溢出。axe 4.12.1 复查 0 violations、40 passes、1 类 incomplete（主要 canvas 背景无法自动判定），不宣称完整无障碍验收。
-- 生产 preview localhost:4173 初始化正常；实际加载 AR 分块后权限拒绝 NotAllowedError，界面显示提示、恢复按钮，桌面可继续。不是摄像头跟踪成功。未处理异常列表为空；有 Rapier init 和 MindAR 旧 outputEncoding 废弃提示。
-- npm 构建仍有大块警告，主块 gzip 约 1 MB；未隐藏警告。没有手机帧率、温升、跟踪误差或真实重建耗时数据。
-- Git 暂存 vendor 字节与 manifest SHA-256 一致；.firecrawl、dist、node_modules、artifacts 均未进入版本控制。缓存和截图留本地 artifacts/browser/，最终截图 studio-final.png。
-- 首次 installer list HTTP403；Git 路径 SSH reset；download 模式成功。Node ctx7 曾 fetch failed，Python 经系统代理成功；现在两个 Context7 MCP 已直接可调用。
-- Admin list_teamspaces 核实 Personal，ID 4605a89d-918d-4678-b375-ea2ea27aeda1，owner、free、docs7ProEnabled=false。
-- Docs7 初次 private 请求被 docs7_pro_required 阻塞；用户随后明确允许公开并继续，改 public 后建站成功。site_id=7cd065d4-f3ae-419b-b3e7-98bd159a1a05，首次 deployment_id=dda1a54f-954c-49fc-abe5-851da88aa57b，succeeded。https://xrk-hhh-scene-cards-lab.docs7.io 的首页、quickstart、architecture、verification、llms.txt 均 HTTP200；真实浏览器已打开。GitHub App access=ok。
-- Context7 库 /xrk-hhh/scene-cards-lab 首次索引 complete，15 pages、8 snippets、23550 tokens。未购买订阅。Setup ID d3a8b0df7e814501 已用于创建，无需再创建重复站点。
-- 删除未使用 public/vendor/three 副本的清理命令被自动审批拒绝（blocked by policy）；保留目录，没有绕过。
+- npm run format:check 通过；npm test 11/11；npm run build 通过（Vite 6.4.5）；python scripts/check_links.py：279 链接/锚点、33文件通过；python -m compileall -q scripts 通过。37资源字节/哈希及5技能 SKILL 哈希全部一致。
+- 真实浏览器：实际鼠标拖动小屋 x=-2.5→0.8cm 且表单同步；W/E/R/Escape切换；移除4→3→撤销4。
+- B=[.215,0,0] 对齐连接，bridge=true、crossed=true，读取elapsed=.7500000391；遮挡模拟时ready=false、elapsed=.3083333494，间隔后相同；取消后恢复并crossed。真实Rapier，不是预定动画；不是实拍遮挡。
+- Avocado真载入：assets=1、instances=5，位置[.055,.0263681365,.028]，材质完整、与小屋分开；保存草稿刷新保持模型、桥、寄语。
+- 制作总卡实际导出：to小林/from阿青/message“把这阵晚风送给你。”/dusk/combined；改草稿后恢复published保留原寄语。新会话导入带模型内容包：readonly=true、export display=none，资产/氛围正确；Esc焦点回制作总卡。
+- 320/375/768/1024/1440无横向溢出；320/375素材/场景/属性入口可达。720×500是200%缩放等效CSS范围检查，不是系统实际缩放。长收件人与署名在320无横向溢出。减少动效生效且不能强行开启装饰。
+- axe4.12.1：day/dusk各0 violations、44 passes、1 incomplete；打印0/38/1，编译0/34/1。canvas背景仍需人工判断，未测NVDA，不宣称完整WCAG。
+- 打印：用CDP优先CSS A4，C/A+B/全套为1/2/3页；PyMuPDF重新打开约209.89×297.01mm；图案119.997×149.998mm。全部渲染PNG目视，中文寄语可见，无额外灰底。打印机驱动仍需实际尺量。简化agent-browser pdf默认Letter，不能当A4证据。
+- compile页重新编译3目标：progress100、1,293,708 bytes；原target未更换。AR分块权限拒绝流程正常、无未处理异常，非真机定位。
+- Vite仍有大块警告，主块gzip约1,010.79kB；Rapier初始化与MindAR outputEncoding废弃提示保留。少数旧浏览器CDP超时，关闭本任务会话并重开后通过，不把超时当产品成功证据。
+- 本地截图/内容包/审计 artifacts/browser/，PDF与渲染 output/pdf/ 均忽略。最终截图 aesthetic-delivery-day.png、aesthetic-delivery-dusk.png、aesthetic-mobile-final.png；不自动上传。
 
 # 未完成事项与下一步第一条指令
 
-1. 先读 docs/README.md、docs/product/PLAN.md、docs/development/VALIDATION.md。文档分类已提交 87f8b63 并对应部署 succeeded，最后还补齐站点 frontmatter/链接。先核对 git log 和 Docs7 最新部署，必要时读 health/logs，不停留在旧构建成功。站点已存在，不再问公开许可或重新建站。Context7 refresh_library 曾返回 HTTP400（最少10天间隔）；等待允许后再刷新确认 archive 排除生效，不新建重复库绕过。
-2. 原型下一阶段优先目标手机实测 A/B 同屏、真实遮挡/恢复、卡图 12 cm 尺度、位置噪声和延迟；准备三件真实实物的摄影测量 GLB，记录整理和失败情况。复用 COLMAP/Meshroom，不重写重建；下一种跟踪滤波先复用 OneEuroFilter 做轨迹对照。
-3. 公开资料优先：先更新 REUSE 的候选和依据，查库 API 用 Context7 MCP resolve-library-id → query-docs，固定当前版本再做小试验；保留未完成真机验证的说明。
+1. 先核对 git status / log 和本轮推送、Docs7最新部署。资源已本地提交0f807a4，之前push Connection reset；视觉提交将正常同步，不能误用旧fcfa261部署代表本轮。站点及Personal已存在，不重新问公开许可或重复建站。后续状态以 docs/development/CONTEXT7.md 和工具实时读取为准。
+2. 原产品下一关需要目标手机与真实照片：三件实物摄影测量GLB，A/B同屏、纸卡遮挡恢复、12cm尺度、位置噪声/恢复时间、帧率/温升及收件人试用。没有这些输入时继续可执行的设备准备，不能声称完整验收或把公开模型冒充实拍。
+3. 新能力先读REUSE，查GitHub/官方/论文及Context7；OneEuroFilter先做同轨迹对照，摄影测量复用COLMAP/Meshroom，避免自写重建。Context7库刷新受最少10天间隔限制，禁止重试或建重复库绕过。
 
 # 关键约束与已排雷结论
 
-- 用户后续授权已覆盖旧交接的“不创建远程仓库/不 push”限制；本轮已创建并推送，随后按用户明确答复改 public。不要将历史限制误当当前用户偏好；没有付费订阅授权。
-- 最新 Context7 规则是 MCP，不再强制 ctx7 CLI。两个 MCP 均已加载，普通文档与 Personal 管理调用已成功；不需再次索要登录或 API Key。
-- Docs7 Pro 与 Context7 Pro 是独立订阅；本轮按用户选择公开后已解除 private 的计划限制，未购买。当前 Docs7 已在线，不要沿用过去阻塞状态。
-- 摄影测量异步外部生成 → GLB 导入 → 编辑/互动是初版输入边界。没有真实照片与指定手机，不能声称完整扫描/送礼终验。
-- 12 cm 指完整图案宽；A 是参考，离镜暂停。只支持近似共面场景。卡片和物理的冲突由摆放/运行分开处理，运行中显著移动会暂停，不是任意移动下持续稳定的最终算法。
-- imported GLB 保留原材质，颜色控件禁用；代理碰撞不是扫描表面。包保存静态布局与规则，不保存连续运行帧或保证跨平台物理重放。
-- 保留 AGENTS.md、HANDOFF.template.md 用户原有零行内容差异，不纳入提交。不要上传 .firecrawl 原始响应、截图、浏览器本地内容包、node_modules 或构建目录。
-- localhost:5173 dev 和 localhost:4173 preview 本轮已启动；如进程已退出，用 RUN 指令重启。截图是桌面模拟，不是 AR 实拍。
+- 用户后续授权覆盖旧“不创建仓库/不push”；已明确允许将 xrk-hhh/scene-cards-lab 公开并接Docs7，无需重复许可；没有付费订阅授权。
+- GitHub https://github.com/xrk-hhh/scene-cards-lab public/main。Docs7 https://xrk-hhh-scene-cards-lab.docs7.io；Personal ID4605a89d-918d-4678-b375-ea2ea27aeda1；site7cd065d4-f3ae-419b-b3e7-98bd159a1a05；setup d3a8b0df7e814501。GitHub App access=ok，Context7初始索引complete。
+- Context7 MCP resolve-library-id→query-docs用于库/CLI/API新接口；凭据由连接器持有，不读取/输出/提交密钥。不重复安装现有MCP。
+- 保留用户AGENTS、HANDOFF.template、.gitignore原有差异，不git add -A。public/vendor/three旧副本删除曾被自动审批拒绝，保留，不绕过限制。
+- .firecrawl、artifacts、output、node_modules、dist不提交；许可证和原分发保留原字节。模型在public按需请求，不首屏拉取。
+- 真机近似共面、A为参考、离镜暂停；运行中显著移动回摆放；简单碰撞代理，不是扫描表面；包保存静态规则，不保证逐帧重放。
+- dev127.0.0.1:5173 / preview127.0.0.1:4173已运行（sessions26096/31574）。构建后旧页面动态chunk可能失效，刷新/新会话回归。agent-browser原生点击后等待具体状态，避免把旧状态当新结果。

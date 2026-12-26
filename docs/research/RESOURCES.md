@@ -24,12 +24,12 @@ title: "开发技能与视觉资源"
 | --- | --- | --- | --- |
 | 30 枚统一 SVG 图标 | Lucide Static 1.96.0 | `apps/studio/public/icons/` | 保留完整 ISC 与 Feather MIT 通知 |
 | 两个拉丁字重字体文件 | Fontsource Cormorant Garamond 6.0.0 | `apps/studio/public/fonts/` | SIL OFL-1.1；600 正体和 400 斜体，均为 WOFF2，本地托管 |
-| 自包含 Avocado GLB | [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Avocado) | `resources/samples/avocado/Avocado.glb` | Microsoft 2017，CC0-1.0；8,110,040 字节，符合当前 8 MiB 单文件输入上限 |
+| 自包含 Avocado GLB | [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Avocado) | `apps/studio/public/samples/avocado/Avocado.glb` | Microsoft 2017，CC0-1.0；8,110,040 字节，符合当前 8 MiB 单文件输入上限 |
 | 原始模型 metadata 与 CC0 文本 | Khronos / SPDX | `resources/samples/avocado/metadata.json`、`resources/licenses/` | 原始权利声明保留 |
 
-Avocado 原作者将其描述为手绘纹理模型；它是公开输入样例，**不是本项目实拍扫描，也不能证明摄影测量流程完成**。已用现有 GLB 校验器实际检查：glTF 2.0、1 个 mesh、3 张内嵌图片、没有必需解码扩展。后续还需在渲染器验证其真实显示效果。
+Avocado 原作者将其描述为手绘纹理模型；它是公开输入样例，**不是本项目实拍扫描，也不能证明摄影测量流程完成**。已用现有 GLB 校验器实际检查：glTF 2.0、1 个 mesh、3 张内嵌图片、没有必需解码扩展。已在生产预览实际载入：1 个资产、5 个实例，保留原材质并显示选中环；初始位置与小屋分开。
 
-下载总计 37 个文件、8,182,682 字节。每个资源的来源 URL、字节数、许可和 SHA-256 均记录在 `resources/visual-manifest.json`。字体和图标许可证位于 `apps/studio/public/licenses/`；大型模型样例保留在资源目录，不自动进入页面首屏加载。
+下载总计 37 个文件、8,182,682 字节。每个资源的来源 URL、字节数、许可和 SHA-256 均记录在 `resources/visual-manifest.json`。字体和图标许可证位于 `apps/studio/public/licenses/`；模型样例单独放入 public/samples，只在用户点击时读取，不自动进入页面首屏加载。
 
 重复获取用 `python scripts/fetch_visual_resources.py`，并行数限制为 4，单文件限制为 8 MiB，有界重试，不执行远程代码或包安装脚本。原始搜索及读取结果仍仅在本地 `.firecrawl/`。
 

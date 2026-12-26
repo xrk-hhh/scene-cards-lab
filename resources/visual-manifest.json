@@ -239,7 +239,7 @@
       "sha256": "60700d351cac4650c51f3f9db318d2a420f8b45052dba2715eb5fec41f0f6956"
     },
     {
-      "path": "resources/samples/avocado/Avocado.glb",
+      "path": "apps/studio/public/samples/avocado/Avocado.glb",
       "source": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Avocado/glTF-Binary/Avocado.glb",
       "license": "CC0-1.0; Microsoft 2017; hand-painted sample, not a scan",
       "bytes": 8110040,

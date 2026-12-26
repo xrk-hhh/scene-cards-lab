@@ -19,10 +19,16 @@ title: "调研与复用决策"
 | 真实碰撞模拟 | [Rapier JS](https://github.com/dimforge/rapier.js)、[刚体指南](https://rapier.rs/docs/user_guides/javascript/rigid_bodies/) | 固定 compat 0.19.3，复用 WASM 刚体、CCD 和碰撞求解 | 坡面、桥、代理体配置，摆放/运行状态和遮挡暂停 |
 | 实物多视角重建 | [COLMAP](https://github.com/colmap/colmap)、[教程](https://colmap.github.io/tutorial.html)、[Meshroom](https://github.com/alicevision/Meshroom) | 外部成熟流程生成网格，首版接 GLB；不下载未确认硬件所需的多 GB GPU 工具链 | 给出拍摄、整理、尺度与导出约定；未开发照片重建服务 |
 | 资产交换 | [glTF 2.0 规范](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) | 自包含 GLB，禁用隐式外部纹理、必需额外解码器 | 自定义场景包补充卡绑定、实例 ID、连接规则及应用版本 |
-| 构建 | [Vite](https://github.com/vitejs/vite) | 6.4.1，多 HTML 入口，AR 与编译器按需加载 | 少量入口与浏览器 fetch 适配配置 |
+| 构建 | [Vite](https://github.com/vitejs/vite) | 6.4.5，多 HTML 入口，AR 与编译器按需加载 | 少量入口与浏览器 fetch 适配配置 |
 | 文档与账户管理 | [Context7 MCP](https://context7.com/get-started.md)、[Admin MCP](https://context7.com/admin-mcp/get-started.md) | 现有 MCP 已连接并调用；文档查询和 Personal teamspace 读取成功 | 本地代理兼容脚本是可选后备；不做自制文档索引服务 |
 
 MindAR / Three.js / Rapier 的许可证为 MIT / MIT / Apache-2.0（以仓库附带许可证为准）。MindAR 分发自带的 TensorFlow 等传递代码还有自己的许可与通知，见 [第三方说明](../development/THIRD-PARTY.md)。下载的 vendor 保留原文及 SHA-256 manifest，不直接修改第三方分发文件。
+
+## 视觉与编辑能力复用
+
+本轮先调查官方 GitHub 示例与 Context7 r160 文档，再复用 Three.js 的 [TransformControls](https://github.com/mrdoob/three.js/blob/r160/examples/misc_controls_transform.html)、RoundedBoxGeometry、RoomEnvironment / PMREMGenerator。直接操作与表单同步，OrbitControls 与 gizmo 拖动互斥；没有引入第二套渲染或物理框架。小屋、帆船、树、纸卡、花草和水纹是应用内美术代码，未重写几何内核。
+
+前端技能及 Lucide / Fontsource / Khronos 资源先查来源、再固定下载，完整记录在 [资源清单](RESOURCES.md) 与两个 manifest。Avocado 作为可复用输入例，不冒充扫描。界面契约见 [视觉设计](../product/VISUAL-DESIGN.md)。打印检查复用 Chromium Page.printToPDF；查 Context7 后显式启用 preferCSSPageSize，避免工具默认 Letter 缩放干扰 12 cm 尺度。
 
 ## 关键论文与实现启发
 

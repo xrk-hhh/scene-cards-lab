@@ -1,7 +1,7 @@
 import { Group, Matrix4 } from 'three';
 import { relativePose } from './model.js';
 import { PoseGuard } from './tracking.js';
-import { addLighting } from './world.js';
+import { addLighting, setLightingMood } from './world.js';
 
 export async function startAR(container, world, mode) {
   if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia)
@@ -33,7 +33,7 @@ export async function startAR(container, world, mode) {
   holder.matrixAutoUpdate = false;
   holder.add(world.root);
   engine.scene.add(holder);
-  addLighting(engine.scene);
+  const lighting = addLighting(engine.scene, world.mood);
   const guard = new PoseGuard();
   let stopped = false;
   try {
@@ -47,6 +47,9 @@ export async function startAR(container, world, mode) {
   }
   return {
     engine,
+    setMood(mood) {
+      setLightingMood(lighting, mood);
+    },
     update(dt) {
       const combined = mode() === 'combined';
       const reference = anchors[combined ? 2 : 0];

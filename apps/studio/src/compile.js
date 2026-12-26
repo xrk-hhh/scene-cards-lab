@@ -1,9 +1,12 @@
 import { Compiler } from '../vendor/mindar/mindar-image.prod.js';
+import './pages.css';
 
 const status = document.querySelector('#progress');
 document.querySelector('#compile').onclick = async () => {
   const button = document.querySelector('#compile');
   button.disabled = true;
+  button.setAttribute('aria-busy', 'true');
+  document.querySelector('#compile-status-label').textContent = '正在编译';
   try {
     const images = await Promise.all(
       ['a', 'b', 'c'].map(
@@ -20,6 +23,7 @@ document.querySelector('#compile').onclick = async () => {
     const compiler = new Compiler();
     await compiler.compileImageTargets(images, (progress) => {
       status.textContent = `编译中 ${progress.toFixed(1)}%`;
+      document.querySelector('#compile-progress').value = progress;
     });
     const bytes = new Uint8Array(await compiler.exportData());
     window.compiledTargets = {
@@ -42,9 +46,15 @@ document.querySelector('#compile').onclick = async () => {
       link.click();
     };
     status.textContent = `编译完成 · 3 张目标 · ${(bytes.length / 1024).toFixed(1)} KiB`;
+    document.querySelector('#compile-status-label').textContent = '编译完成';
+    document.querySelector('#compile-progress').value = 100;
+    button.removeAttribute('aria-busy');
   } catch (error) {
     status.textContent = `编译失败：${error.message || error}`;
     button.disabled = false;
+    button.removeAttribute('aria-busy');
+    document.querySelector('#compile-status-label').textContent =
+      '编译失败，请重试';
     console.error(error);
   }
 };

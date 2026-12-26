@@ -7,43 +7,86 @@
     <title>拾景 · Scene Cards Studio</title>
     <link rel="icon" href="data:," />
   </head>
-  <body>
+  <body data-panel="scene" data-mood="day">
+    <a class="skip-link" href="#workspace">跳到工作区</a>
     <header class="topbar">
       <a class="brand" href="/" aria-label="拾景首页"
         ><span class="brand-mark">拾</span
-        ><span>拾景<small>SCENE CARDS</small></span></a
+        ><span>拾景<small>Scene Cards</small></span></a
       >
       <div class="breadcrumb">
         我的工作室 <span>/</span> <span id="title-label">把一座小岛送给你</span
-        ><span class="version">初版 0.1</span>
+        ><span class="version">Studio 0.2</span>
       </div>
       <div class="top-actions">
         <span id="save-status" class="muted">本地草稿</span
         ><button id="save">保存草稿</button
         ><button class="primary" id="publish">
-          合成总卡并导出 <span>↗</span>
+          <span class="icon" data-icon="gift" aria-hidden="true"></span>
+          制作总卡
         </button>
       </div>
     </header>
-    <main class="workspace">
-      <aside class="library panel" aria-label="卡片和物件库">
-        <div class="eyebrow">YOUR SMALL WORLDS</div>
-        <h1>让心意，有个形状。</h1>
+    <nav class="mobile-workspaces" aria-label="工作区切换">
+      <button
+        type="button"
+        data-panel-target="library"
+        aria-controls="library-panel"
+        aria-pressed="false"
+      >
+        <span class="icon" data-icon="layers" aria-hidden="true"></span>卡片素材
+      </button>
+      <button
+        type="button"
+        data-panel-target="scene"
+        aria-controls="scene-panel"
+        aria-pressed="true"
+      >
+        <span class="icon" data-icon="box" aria-hidden="true"></span>场景预览
+      </button>
+      <button
+        type="button"
+        data-panel-target="inspector"
+        aria-controls="inspector-panel"
+        aria-pressed="false"
+      >
+        <span
+          class="icon"
+          data-icon="sliders-horizontal"
+          aria-hidden="true"
+        ></span
+        >编辑布局
+      </button>
+    </nav>
+    <main class="workspace" id="workspace" tabindex="-1">
+      <aside id="library-panel" class="library panel" aria-label="卡片和物件库">
+        <div class="library-kicker">你的微缩收藏</div>
+        <h2 class="library-title">让心意，有个形状。</h2>
         <p class="muted intro">把身边的小物，拼成一份可以带走的风景。</p>
         <div class="section-heading">
           <h2>场景卡片</h2>
           <span>02</span>
         </div>
         <button class="scene-card active" id="choose-a">
-          <img src="/targets/card-a.svg" alt="卡 A 的小屋图案" /><span
-            ><small>CARD A · 参考卡</small><strong>山间的一天</strong
-            ><em>小屋 / 松树 / 斜坡</em></span
+          <img
+            src="/targets/card-a.svg"
+            alt="卡 A 的小屋图案"
+            width="720"
+            height="900"
+          /><span
+            ><small>卡 A / 参考卡</small><strong>山间的一天</strong
+            ><em>林间小屋与坡道</em></span
           ><i class="dot"></i>
         </button>
         <button class="scene-card" id="choose-b">
-          <img src="/targets/card-b.svg" alt="卡 B 的帆船图案" /><span
-            ><small>CARD B · 移动卡</small><strong>等风的岛屿</strong
-            ><em>小船 / 松树 / 平台</em></span
+          <img
+            src="/targets/card-b.svg"
+            alt="卡 B 的帆船图案"
+            width="720"
+            height="900"
+          /><span
+            ><small>卡 B / 移动卡</small><strong>等风的岛屿</strong
+            ><em>帆船与静谧水岸</em></span
           ><i class="dot"></i>
         </button>
         <div class="section-heading">
@@ -120,14 +163,29 @@
           accept=".json"
         />
         <div class="scan-note">
-          <span class="eyebrow">FROM THE REAL WORLD</span>
+          <span class="eyebrow">从真实世界采集</span>
           <h3>把你的小物带进来</h3>
           <p>
             用摄影测量工具重建实物，导出自包含 GLB，再在这里布置。单文件上限 8
             MiB。
           </p>
-          <button id="scan-help" class="text-button">查看拍摄建议 ↗</button>
+          <button id="scan-help" class="text-button">查看拍摄建议</button>
         </div>
+        <button id="sample-model" class="full-button sample-button">
+          <span class="icon" data-icon="box" aria-hidden="true"></span
+          >载入公开模型样例
+        </button>
+        <p class="resource-credit">Microsoft Avocado / CC0，手绘纹理模型。</p>
+        <div class="section-heading">
+          <h2>场景中的物件</h2>
+          <span id="layer-count">4</span>
+        </div>
+        <div
+          id="layers-list"
+          class="layers-list"
+          role="group"
+          aria-label="物件选择"
+        ></div>
         <footer>
           <a href="/cards.html" target="_blank" rel="noopener"
             >打印 A / B / C 卡 ↗</a
@@ -138,11 +196,19 @@
           </button>
         </footer>
       </aside>
-      <section class="stage-section" aria-label="场景预览">
+      <section id="scene-panel" class="stage-section" aria-label="场景预览">
         <nav class="stage-toolbar">
           <div class="segmented">
             <button class="selected" id="desktop">桌面编辑</button
             ><button id="ar">摄像头 AR</button>
+          </div>
+          <div class="mood-controls" role="group" aria-label="场景氛围">
+            <button id="mood-day" class="selected" aria-pressed="true">
+              <span class="icon" data-icon="sun" aria-hidden="true"></span>午后
+            </button>
+            <button id="mood-dusk" aria-pressed="false">
+              <span class="icon" data-icon="moon" aria-hidden="true"></span>暮色
+            </button>
           </div>
           <div class="view-actions">
             <button id="reset-view" title="恢复观察视角">重置视角</button
@@ -155,11 +221,74 @@
             ><span id="view-label">桌面模拟 · 米制空间</span>
           </div>
           <div class="world-heading">
-            <span>MAKE A LITTLE CONNECTION</span>
-            <h2>两个世界，靠近一点。</h2>
-            <p>移动卡 B，让相遇发生。</p>
+            <span class="scene-edition" id="mood-caption"
+              >一份午后的小小风景</span
+            >
+            <h1>两个世界，靠近一点。</h1>
+            <p>布置你的小岛，把相遇留在一张卡里。</p>
           </div>
-          <div class="canvas-help">拖动旋转视角 · 滚轮缩放</div>
+          <div class="canvas-tools" role="group" aria-label="三维编辑工具">
+            <button
+              id="tool-select"
+              data-tool="select"
+              class="selected"
+              title="选择物件"
+              aria-label="选择物件"
+              aria-pressed="true"
+            >
+              <span
+                class="icon"
+                data-icon="mouse-pointer-2"
+                aria-hidden="true"
+              ></span>
+            </button>
+            <button
+              id="tool-translate"
+              data-tool="translate"
+              title="移动物件（W）"
+              aria-label="移动物件"
+              aria-pressed="false"
+            >
+              <span class="icon" data-icon="move-3d" aria-hidden="true"></span>
+            </button>
+            <button
+              id="tool-rotate"
+              data-tool="rotate"
+              title="旋转物件（E）"
+              aria-label="旋转物件"
+              aria-pressed="false"
+            >
+              <span
+                class="icon"
+                data-icon="rotate-3d"
+                aria-hidden="true"
+              ></span>
+            </button>
+            <button
+              id="tool-scale"
+              data-tool="scale"
+              title="缩放物件（R）"
+              aria-label="缩放物件"
+              aria-pressed="false"
+            >
+              <span class="icon" data-icon="scaling" aria-hidden="true"></span>
+            </button>
+            <span class="tool-separator"></span>
+            <button
+              id="motion-toggle"
+              title="切换装饰动效"
+              aria-label="装饰动效"
+              aria-pressed="false"
+            >
+              <span class="icon" data-icon="leaf" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="canvas-help">点击物件选择 · 拖动空白旋转 · 滚轮缩放</div>
+          <div class="selection-label" id="selection-label">
+            <span class="selection-dot"></span
+            ><span id="selected-name">山间小屋</span
+            ><small id="selection-instruction">已选中，可在右侧调整</small>
+          </div>
           <div class="coordinate-label">Y ↑ <span>X →</span></div>
           <div id="ar-container" hidden></div>
         </div>
@@ -178,14 +307,28 @@
           ><span id="performance">正在初始化…</span>
         </div>
       </section>
-      <aside class="inspector panel" aria-label="场景属性编辑">
+      <aside
+        id="inspector-panel"
+        class="inspector panel"
+        aria-label="场景属性编辑"
+      >
         <div class="section-heading">
           <h2>布置这个世界</h2>
-          <span class="tiny-label">EDITOR</span>
+          <button
+            id="undo-remove"
+            class="icon-button"
+            aria-label="撤销移除"
+            title="撤销上一次移除"
+            disabled
+          >
+            <span class="icon" data-icon="undo-2" aria-hidden="true"></span>
+          </button>
         </div>
         <label class="field"
           >场景名称<input
             id="scene-title"
+            name="scene-title"
+            autocomplete="off"
             maxlength="80"
             value="把一座小岛送给你"
         /></label>
@@ -266,6 +409,17 @@
             step="0.1"
         /></label>
         <label class="slider-field"
+          >物件高度 <output id="object-y-value"></output
+          ><input
+            type="range"
+            id="object-y"
+            name="object-y"
+            aria-label="物件高度"
+            min="0"
+            max="15"
+            step="0.1"
+        /></label>
+        <label class="slider-field"
           >物件转角 <output id="object-yaw-value"></output
           ><input
             type="range"
@@ -291,12 +445,15 @@
         </div>
         <div class="divider"></div>
         <div class="publish-note">
-          <span class="tiny-label">A WORLD TO KEEP</span>
+          <span class="gift-kicker">A world to keep</span>
           <h3>一张卡，留住整个世界。</h3>
           <p>
             合成后使用总卡 C
             恢复全部布局。内容包包含模型和连接规则，可传给另一位查看者。
           </p>
+          <button id="edit-message" class="full-button">
+            为这份礼物写寄语
+          </button>
           <button id="restore" class="text-button">恢复上次总卡快照 ↗</button>
         </div>
       </aside>
@@ -321,6 +478,75 @@
         </p>
         <button class="primary">知道了</button>
       </form>
+    </dialog>
+    <dialog id="gift-dialog" aria-labelledby="gift-dialog-title">
+      <div class="gift-layout">
+        <div class="gift-cover">
+          <span class="gift-kicker">A world to keep</span
+          ><img
+            id="gift-preview"
+            src="/targets/card-c.svg"
+            alt="总卡 C 的图案预览"
+            width="720"
+            height="900"
+          />
+          <div class="gift-cover-caption">
+            <span>拾景</span><span>Scene card C</span>
+          </div>
+        </div>
+        <form id="gift-form" class="gift-fields">
+          <button
+            type="button"
+            id="gift-close"
+            class="dialog-close"
+            aria-label="关闭寄语编辑"
+          >
+            ×
+          </button>
+          <p class="dialog-kicker">把这一刻，认真收藏。</p>
+          <h2 id="gift-dialog-title">送你一座小小的世界</h2>
+          <p class="muted">
+            布局、模型、氛围与这段心意，一起保存在总卡内容包里。
+          </p>
+          <div class="row-fields">
+            <label class="field"
+              >送给<input
+                id="gift-to"
+                name="recipient"
+                autocomplete="off"
+                maxlength="40"
+                placeholder="想念的人…" /></label
+            ><label class="field"
+              >来自<input
+                id="gift-from"
+                name="sender"
+                autocomplete="off"
+                maxlength="40"
+                placeholder="你的名字…"
+            /></label>
+          </div>
+          <label class="field"
+            >想说的话<textarea
+              id="gift-message"
+              name="message"
+              maxlength="240"
+              rows="4"
+              placeholder="写下你想留住的话…"
+            ></textarea>
+          </label>
+          <span id="gift-error" class="field-error" role="alert"></span>
+          <p class="gift-footnote">
+            总卡图案用于定位；请将导出的内容包与打印卡一起交给对方。当前使用文件传递，不含云端绑定。
+          </p>
+          <button type="submit" id="gift-export" class="primary full-button">
+            <span class="icon" data-icon="download" aria-hidden="true"></span
+            >导出总卡内容包
+          </button>
+          <button type="button" id="gift-save" class="text-button">
+            仅保存寄语，继续编辑
+          </button>
+        </form>
+      </div>
     </dialog>
     <script type="module" src="/src/main.js"></script>
   </body>

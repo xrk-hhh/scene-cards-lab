@@ -13,7 +13,10 @@ title: "场景卡内容协议 v1"
 | `assets[]` | 唯一 id、名称、`data:model/gltf-binary;base64,...`，内嵌 GLB |
 | `instances[]` | 唯一实例 id、assetId、父卡 A/B、米制局部 position、弧度 yaw、均匀 scale、颜色 |
 | `interaction` | bridge 布尔值、gravity=9.81；保存桥时需通过距离与朝向约束 |
+| `presentation` | 可选兼容扩展：mood=day/dusk；gift.to/from 各 ≤40 字、message ≤240 字；旧 v1 缺失时补空寄语和 day |
 | `provenance` | mode=sources/combined、sourceCards=[A,B]、totalCard=C |
+
+`presentation` 与其余内容一起深复制，旧内容包导入不修改输入；非法氛围、非文本或超长寄语被拒绝。
 
 同一个资产可有多个实例，资产复用不能合并不同的实例身份。内置资产 ID 为 house / tree / boat。跨卡桥是连接规则，不把几何网格焊接成一个实体。
 
