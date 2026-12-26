@@ -1,6 +1,8 @@
 # 计科项目灵感库
 
-[第十一轮发散](ROUND11.md) · [认可的双卡 AR 与三维纪念册](ROUND10.md) · [明信片与纸上动画](ROUND9.md) · [保留的光绘](ROUND8.md#s2) · [第七轮存档](ROUND7.md) · [第六轮选题](ROUND6.md) · [第五轮选题](README.md#round5) · [筛选标准与取舍](ROUND5.md#criteria) · [第四轮存档](ROUND4.md) · [第三轮剩余三项](ROUND3.md) · [前两轮七项对比](README.md#shortlist) · 首轮 40 张选题卡存档
+[统一场景卡可行性评估](FEASIBILITY.md) · [第十一轮发散记录](ROUND11.md) · [认可的双卡 AR 与三维纪念册](ROUND10.md) · [明信片与纸上动画](ROUND9.md) · [保留的光绘](ROUND8.md#s2) · [第七轮存档](ROUND7.md) · [第六轮选题](ROUND6.md) · [第五轮选题](README.md#round5) · [筛选标准与取舍](ROUND5.md#criteria) · [第四轮存档](ROUND4.md) · [第三轮剩余三项](ROUND3.md) · [前两轮七项对比](README.md#shortlist) · 首轮 40 张选题卡存档
+
+**当前方向**　用户提出整合实物扫描、实时 AR 编辑、多卡互动、组合保存与卡片送礼；现已评估有条件可行，详见 FEASIBILITY.md。尚未授权开发，不再继续把相关模块作为互斥选题。
 
 **第十轮反馈**　U1 双卡互动 AR、U3 三维纪念册获认可，继续加深技术与创意；U2 立体贺卡因太简单已明确撤下，不再推荐。尚未选定开发。
 
